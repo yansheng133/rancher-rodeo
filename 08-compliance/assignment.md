@@ -1,7 +1,7 @@
 ---
 slug: compliance
 type: challenge
-title: '<span id="ch9.title" lang="en">🛡️ Chapter 9: Prove it: Compliance scans</span>'
+title: '<span id="ch9.title" lang="en">🛡️ Chapter 8: Prove it: Compliance scans</span>'
 teaser: <span id="ch9.teaser" lang="en">Scan a cluster against a CIS Kubernetes benchmark profile and find out what failed and why.</span>
 tabs:
 - title: SUSE Rancher Prime
@@ -16,7 +16,7 @@ tabs:
 difficulty: intermediate
 timelimit: 1200
 ---
-🛡️ Chapter 9: Prove it: Compliance scans
+🛡️ Chapter 8: Prove it: Compliance scans
 ========================================
 
 <span lang="en" id="ch9.story">"Is this cluster hardened?" is a question auditors ask and screenshots do not
@@ -28,24 +28,25 @@ cluster and gives you a report you can read, filter and download. You scan
 =====================================
 
 <span lang="en" id="ch9.t1">In the cluster explorer of <span no id="ch9.t1.c">rke2-ha</span>, open
-**Apps > Charts**, search for **Compliance**, open **Rancher Compliance** and click **Install**. Keep
-the defaults and install. When the Helm log shows <span no id="ch9.t1.ok">SUCCESS</span>, a
-**Compliance** entry appears in the left menu.</span>
+**Apps > Charts**, search for **Compliance**, open **Rancher Compliance** and click **Install this
+version**. Keep the defaults: click **Next**, then **Install**. Rancher takes you to **Installed Apps**;
+about a minute later a **Compliance** entry appears in the left menu (reload the page if it does not).</span>
 
 🔍 Task 2: Run a scan
 =====================
 
-<span lang="en" id="ch9.t2">Open **Compliance > Scans** and click **Create**. As the scan profile choose
-<span no id="ch9.t2.p">rke2-cis-2.0-profile</span> (or the newest <span no id="ch9.t2.p2">rke2-cis</span>
-profile in the list) and click **Create**. The scan runs on all three nodes and finishes in about
+<span lang="en" id="ch9.t2">Open **Compliance > Scans** and click **Create**. The **Profile** list already
+shows <span no id="ch9.t2.p">rke2-cis-2.0-profile</span>, the newest <span no id="ch9.t2.p2">rke2-cis</span>
+profile: keep it and click **Create**. The scan runs on all three nodes and finishes in about
 two minutes.</span>
 
 📋 Task 3: Read the report
 ==========================
 
-<span lang="en" id="ch9.t3">Open the finished scan. The summary counts the checks that passed, failed,
-gave a warning or do not apply. Filter on **Fail** and open one of the failed checks: it says what
-was tested, what was found and how to fix it. Most failures on this lab cluster come from settings
+<span lang="en" id="ch9.t3">The scan shows **Fail** in red once it is done: that is expected on a cluster
+nobody hardened. Open it. The summary counts the checks that passed, failed, gave a warning or do
+not apply, and the failed checks come first in the list. Click **>** on one of them: it shows how to
+fix it and the result on each node. Most failures on this lab cluster come from settings
 a hardened profile expects and a test cluster does not need. Click **Check my work**.</span>
 
 💼 Why it matters

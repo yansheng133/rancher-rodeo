@@ -1,5 +1,5 @@
 #!/bin/bash
-# Chapter 7 solve: snapshot, delete vault, restore the snapshot, wait for the cluster.
+# Chapter 6 solve: snapshot, delete vault, restore the snapshot, wait for the cluster.
 set -euo pipefail
 . "$(dirname "$0")/../lib/rancher.sh"
 C=rke2-single

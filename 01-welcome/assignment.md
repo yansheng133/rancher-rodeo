@@ -24,7 +24,7 @@ and it already runs three Kubernetes clusters for you. One person, one Rancher, 
 that is the whole idea.</span>
 
 <span lang="en" id="ch1.story2">Over the next chapters you will deploy apps, publish them, share a cluster
-between teams, let Git drive two clusters, watch, back up, upgrade and audit them, all from one place.</span>
+between teams, let Git drive two clusters, back up, upgrade and audit them, all from one place.</span>
 
 🔐 Credentials
 ==============
@@ -62,8 +62,10 @@ back up and scale them.</span>
 name. You will use this label in Chapter 5.</span>
 
 <span lang="en" id="ch1.t3.b">In **Cluster Management**, on the row of <span no id="ch1.t3.c1">rke2-single</span>,
-open the **⋮** menu and choose **Edit Config**. Open **Labels & Annotations**, click
-**Add Label**, enter the key <span no id="ch1.t3.key">stage</span> and the value
+open the **⋮** menu and choose **Edit Config**. The yellow note about reprovisioning does not
+apply here: a label changes nothing on the nodes. Under **Cluster Configuration**, choose
+**Labels & Annotations** in the list on the left. In the **Labels** part (not **Annotations**),
+click **Add Label**, enter the key <span no id="ch1.t3.key">stage</span> and the value
 <span no id="ch1.t3.val">lab</span>, then click **Save**.</span>
 
 <span lang="en" id="ch1.t3.c">Do the same for <span no id="ch1.t3.c2">rke2-ha</span>. Leave

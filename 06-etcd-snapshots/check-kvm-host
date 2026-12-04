@@ -1,5 +1,5 @@
 #!/bin/bash
-# Chapter 7 check: a new on-demand snapshot of rke2-single, a restore asked for since the chapter
+# Chapter 6 check: a new on-demand snapshot of rke2-single, a restore asked for since the chapter
 # started and finished (Updated condition True), and vault/gold back.
 # Note: status.ready stays true during a restore, so it is not used here.
 set -uo pipefail

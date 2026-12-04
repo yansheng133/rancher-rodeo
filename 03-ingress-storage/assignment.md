@@ -31,7 +31,7 @@ test the Ingress from the **Terminal** tab, which runs on that host.</span>
 
 <span lang="en" id="ch3.t1.a">In the cluster explorer of <span no id="ch3.t1.c">k3s-single</span>, open
 **Workloads > Deployments**, and on <span no id="ch3.t1.d">web</span> choose **⋮ > Edit Config**.
-In the container section, find **Networking** (or **Ports**), click **Add Port or Service** and set:</span>
+In the container section, find **Networking**, click **Add Port or Service** and set:</span>
 
 | <span lang="en" id="ch3.t1.f">Field</span> | <span lang="en" id="ch3.t1.v">Value</span> |
 |---|---|
@@ -53,7 +53,8 @@ under **Service Discovery > Services**.</span>
 | <span lang="en" id="ch3.t2.n">Name</span> | <span no id="ch3.t2.nv">web</span> |
 | <span lang="en" id="ch3.t2.h">Request Host</span> | <span no id="ch3.t2.hv">web.rodeo.lab</span> |
 | <span lang="en" id="ch3.t2.p">Path</span> | <span no id="ch3.t2.pv">/</span> (Prefix) |
-| <span lang="en" id="ch3.t2.s">Target Service / Port</span> | <span lang="en" id="ch3.t2.sv">the Service of <span no id="ch3.t2.svn">web</span>, port <span no id="ch3.t2.svp">80</span></span> |
+| <span lang="en" id="ch3.t2.s">Target Service</span> | <span no id="ch3.t2.svn">web</span> |
+| <span lang="en" id="ch3.t2.sp">Port</span> | <span no id="ch3.t2.svp">80</span> <span lang="en" id="ch3.t2.sv">(the list fills in once the Service is chosen)</span> |
 
 <span lang="en" id="ch3.t2.b">Click **Create**.</span>
 
@@ -90,9 +91,10 @@ Ingress, the Service and on to one of your Pods.</span>
 =========================
 
 <span lang="en" id="ch3.t5.a">Edit the Deployment <span no id="ch3.t5.d">web</span> again
-(**⋮ > Edit Config**). In the Pod section, open **Storage**, click **Add Volume >
-Persistent Volume Claim** and pick <span no id="ch3.t5.pvc">web-data</span>. Then, in the container
-section under **Storage**, mount it at:</span>
+(**⋮ > Edit Config**). On the **Pod** tab, open **Storage**, click **Add Volume >
+Persistent Volume Claim** and pick <span no id="ch3.t5.pvc">web-data</span> as the claim. Then, on the
+**container-0** tab, open **Storage**, click **Select Volume**, choose the volume you just added and
+enter this **Mount Point**:</span>
 
 ```
 /data

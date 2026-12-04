@@ -12,11 +12,11 @@ case " $paths " in *" simple "*) ok "guestbook deploys the simple path";; *) fai
 sel=$(lk -n fleet-default get gitrepos.fleet.cattle.io guestbook -o jsonpath='{.spec.targets[*].clusterSelector}' 2>/dev/null)
 case "$sel" in *stage*lab*) ok "guestbook targets clusters labelled stage=lab";; *) fail "guestbook should target clusters with the label stage=lab (found: ${sel:-no selector})";; esac
 if [ "$ready" = "2/2" ]; then ok "guestbook is ready on 2 of 2 clusters"; else fail "guestbook is ready on ${ready:-0 of ?} clusters, not 2/2 yet"; fi
-if [ "$drift" = "true" ]; then ok "drift correction is on"; else fail "turn on Correct Drift for guestbook (⋮ > Edit Config)"; fi
+if [ "$drift" = "true" ]; then ok "drift correction is on"; else fail "turn on Enable self-healing for guestbook (⋮ > Edit Config > Advanced)"; fi
 
 ns=$(lk -n fleet-default get gitrepos.fleet.cattle.io guestbook -o jsonpath='{.spec.targetNamespace}' 2>/dev/null); ns=${ns:-default}
 r=$(dk rke2-single -n "$ns" get deployment frontend -o jsonpath='{.spec.replicas}' 2>/dev/null)
 if [ "$r" = "3" ]; then ok "frontend on rke2-single is back at 3 replicas, as in Git"
 elif [ -z "$r" ]; then fail "frontend not found in namespace $ns on rke2-single"
-else fail "frontend on rke2-single has $r replicas; Git says 3 (Correct Drift puts it back)"; fi
+else fail "frontend on rke2-single has $r replicas; Git says 3 (Enable self-healing puts it back)"; fi
 finish

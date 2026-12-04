@@ -27,11 +27,11 @@ project on <span no id="ch4.k3s">k3s-single</span> and nothing more.</span>
 🗂️ Task 1: Create a project with a quota
 ========================================
 
-<span lang="en" id="ch4.t1.a">In the cluster explorer of <span no id="ch4.t1.c">k3s-single</span>, open
+<span lang="en" id="ch4.t1.a">In the cluster explorer of <span no id="ch4.t1.cl">k3s-single</span>, open
 **Cluster > Projects/Namespaces** and click **Create Project**. Name it
 <span no id="ch4.t1.n">team-web</span>.</span>
 
-<span lang="en" id="ch4.t1.b">On the **Resource Quotas** tab, click **Add Resource** twice and set:</span>
+<span lang="en" id="ch4.t1.b">On the **Resource Quotas** tab, click **Add Resource** twice, pick each **Resource Type** from its list and set:</span>
 
 | <span lang="en" id="ch4.t1.r">Resource Type</span> | <span lang="en" id="ch4.t1.pl">Project Limit</span> | <span lang="en" id="ch4.t1.nl">Namespace Default Limit</span> |
 |---|---|---|
@@ -60,7 +60,7 @@ of the project.</span>
 <span no id="ch4.t3.r">6</span> replicas and the image <span no id="ch4.t3.i">nginx:1.29-alpine</span>.</span>
 
 <span lang="en" id="ch4.t3.b">Only 4 of the 6 Pods start. Open the Deployment and look at its
-**Conditions** or **Events**: the namespace quota of 256 MiB allows four containers of 64 MiB, and
+**Conditions** or **Recent Events** (the list already shows the Deployment as **Error**, which is expected): the namespace quota of 256 MiB allows four containers of 64 MiB, and
 Kubernetes refuses the rest with *exceeded quota*. The team cannot take more than you gave it.</span>
 
 🤝 Task 4: Invite a teammate

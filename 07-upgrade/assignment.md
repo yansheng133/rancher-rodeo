@@ -1,7 +1,7 @@
 ---
 slug: upgrade
 type: challenge
-title: '<span id="ch8.title" lang="en">⬆️ Chapter 8: Upgrade without fear</span>'
+title: '<span id="ch8.title" lang="en">⬆️ Chapter 7: Upgrade without fear</span>'
 teaser: <span id="ch8.teaser" lang="en">Upgrade a cluster to a newer Kubernetes patch release from the Rancher UI and watch it happen.</span>
 tabs:
 - title: SUSE Rancher Prime
@@ -16,12 +16,12 @@ tabs:
 difficulty: intermediate
 timelimit: 1200
 ---
-⬆️ Chapter 8: Upgrade without fear
+⬆️ Chapter 7: Upgrade without fear
 ==================================
 
 <span lang="en" id="ch8.story">Kubernetes ships a patch release every few weeks. Because Rancher created
 <span no id="ch8.c">rke2-single</span>, it can also upgrade it: you pick the version, Rancher drains,
-upgrades and brings back each node. You took a snapshot in Chapter 7, so you have a way back.</span>
+upgrades and brings back each node. You took a snapshot in Chapter 6, so you have a way back.</span>
 
 🔎 Task 1: Look at the upgrade strategy
 =======================================

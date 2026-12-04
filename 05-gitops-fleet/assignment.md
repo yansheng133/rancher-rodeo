@@ -28,28 +28,32 @@ labelled <span no id="ch5.lbl">stage=lab</span> in Chapter 1.</span>
 ===============================
 
 <span lang="en" id="ch5.t1.a">From the **☰** menu choose **Continuous Delivery**. Check that the workspace
-selector at the top shows <span no id="ch5.t1.ws">fleet-default</span>, open **Git Repos** and click
-**Create** (or **Add Repository**). Fill in:</span>
+selector at the top shows <span no id="ch5.t1.ws">fleet-default</span>, open **Resources > Git Repos** and
+click **Add Repository**. A wizard opens with four steps: **Metadata**, **Repository details**,
+**Target details** and **Advanced**. Fill in the first two (click **Next** between steps; for the
+path, click **Add Path**):</span>
 
 | <span lang="en" id="ch5.t1.f">Field</span> | <span lang="en" id="ch5.t1.v">Value</span> |
 |---|---|
 | <span lang="en" id="ch5.t1.n">Name</span> | <span no id="ch5.t1.nv">guestbook</span> |
 | <span lang="en" id="ch5.t1.u">Repository URL</span> | <span no id="ch5.t1.uv">https://github.com/rancher/fleet-examples</span> |
-| <span lang="en" id="ch5.t1.b">Branch</span> | <span no id="ch5.t1.bv">master</span> |
+| <span lang="en" id="ch5.t1.b">Branch Name</span> | <span no id="ch5.t1.bv">master</span> |
 | <span lang="en" id="ch5.t1.p">Paths</span> | <span no id="ch5.t1.pv">simple</span> |
 
-<span lang="en" id="ch5.t1.c">On the target step, choose to deploy to clusters **matching a label
-selector** (the wording may be *Advanced* or *Cluster Selector*) and enter the label
-<span no id="ch5.t1.k">stage</span> = <span no id="ch5.t1.val">lab</span>. In **Target Namespace**, enter
-<span no id="ch5.t1.tns">guestbook</span>. Click **Create**.</span>
+<span lang="en" id="ch5.t1.c">On **Target details**, under **Deploy To**, choose **Manually selected
+clusters**. Under **Select by labels**, click **Add cluster selector** and enter the label
+<span no id="ch5.t1.k">stage</span> with the value <span no id="ch5.t1.val">lab</span> (keep the operator
+**in list**). The box on the right now lists the two RKE2 clusters. In **Target Namespace**, enter
+<span no id="ch5.t1.tns">guestbook</span>. Click **Next**, leave **Advanced** as it is and click
+**Create**.</span>
 
 👀 Task 2: Watch it roll out
 ============================
 
 <span lang="en" id="ch5.t2">Open the Git repo <span no id="ch5.t2.n">guestbook</span>. Within a minute it
-reports **Active** with 2 of 2 clusters ready. Open
-<span no id="ch5.t2.c">rke2-single</span> in the cluster explorer, switch the namespace filter to
-<span no id="ch5.t2.ns">guestbook</span> and look at **Workloads > Deployments**: the
+shows **Active** with 2 of 2 clusters ready. Open
+<span no id="ch5.t2.c">rke2-single</span> in the cluster explorer and look at **Workloads > Deployments**
+in the namespace <span no id="ch5.t2.ns">guestbook</span>: the
 <span no id="ch5.t2.d">frontend</span> and the two <span no id="ch5.t2.r">redis</span> Deployments came
 from Git, not from you.</span>
 
@@ -58,15 +62,17 @@ from Git, not from you.</span>
 
 <span lang="en" id="ch5.t3">On <span no id="ch5.t3.c">rke2-single</span>, scale the Deployment
 <span no id="ch5.t3.d">frontend</span> from 3 to 5 Pods with the **+** button. Go back to
-**Continuous Delivery > Git Repos**: within a few seconds <span no id="ch5.t3.n">guestbook</span> shows
-1 of 2 clusters ready and the cluster as **Modified**. Fleet noticed that the cluster no longer
-matches Git.</span>
+**Continuous Delivery > Git Repos**: within half a minute <span no id="ch5.t3.n">guestbook</span> turns
+**Not Ready** with 1 of 2 clusters ready. Open it and look at the **Resources** tab:
+<span no id="ch5.t3.d2">frontend</span> on <span no id="ch5.t3.c2">rke2-single</span> is **Modified**. Fleet
+noticed that the cluster no longer matches Git.</span>
 
 🧹 Task 4: Let Git win
 ======================
 
-<span lang="en" id="ch5.t4">Open <span no id="ch5.t4.n">guestbook</span> and choose **⋮ > Edit Config**.
-Turn on **Correct Drift** (sometimes under *Advanced*) and **Save**. Fleet scales
+<span lang="en" id="ch5.t4">In **Git Repos**, open the **⋮** menu of <span no id="ch5.t4.n">guestbook</span>
+and choose **Edit Config**. The same wizard opens: click **Next** up to **Advanced**, tick
+**Enable self-healing** under **Resource Handling** and click **Save**. Fleet scales
 <span no id="ch5.t4.d">frontend</span> back to 3 Pods and the repo returns to 2 of 2 ready. Click
 **Check my work**.</span>
 
