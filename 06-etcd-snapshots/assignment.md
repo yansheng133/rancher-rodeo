@@ -28,17 +28,13 @@ timelimit: 1800
 ==========================
 
 <span lang="zh-TW" id="ch7.t1">在 **☰** 選單中開啟 **Cluster Management**，按一下
-<span no id="ch7.t1.c">rke2-single</span>。開啟 **Snapshots** 頁籤，按一下 **Snapshot Now**。
-大約一分鐘後會出現一份新的快照，名稱以 <span no id="ch7.t1.n">on-demand</span> 開頭，
-狀態為 **Successful**。快照就儲存在節點本身上。</span>
+<span no id="ch7.t1.c">rke2-single</span>。開啟 **Snapshots** 頁籤，按一下 **Snapshot Now**。大約一分鐘後會出現一份新的快照，名稱以 <span no id="ch7.t1.n">on-demand</span> 開頭，狀態為 **Successful**。快照就儲存在節點本身上。</span>
 
 💥 任務 2：弄丟黃金
 ========================
 
 <span lang="zh-TW" id="ch7.t2">開啟 <span no id="ch7.t2.c">rke2-single</span> 的叢集瀏覽器，前往
-**Cluster > Projects/Namespaces**，找到 <span no id="ch7.t2.ns">vault</span>，開啟它的 **⋮** 選單，
-選擇 **Delete**。Rancher 會要求您輸入名稱 <span no id="ch7.t2.ns2">vault</span> 來確認，
-然後按一下 **Delete**。這個命名空間和裡面的 ConfigMap 就不見了。</span>
+**Cluster > Projects/Namespaces**，找到 <span no id="ch7.t2.ns">vault</span>，開啟它的 **⋮** 選單，選擇 **Delete**。Rancher 會要求您輸入名稱 <span no id="ch7.t2.ns2">vault</span> 來確認，然後按一下 **Delete**。這個命名空間和裡面的 ConfigMap 就不見了。</span>
 
 ⏪ 任務 3：還原快照
 ===============================
@@ -47,22 +43,18 @@ timelimit: 1800
 拍的那份快照的 **⋮** 選單，選擇 **Restore**。在 **Restore Type** 底下選擇 **Only etcd**
 （它不是預設值），然後按一下 **Restore**。</span>
 
-<span lang="zh-TW" id="ch7.t3.b">叢集會進入 **Updating** 狀態，Rancher 會先停止 Kubernetes、還原 etcd，
-再重新啟動。整個過程大約四分鐘，請等到叢集再次顯示 **Active**。</span>
+<span lang="zh-TW" id="ch7.t3.b">叢集會進入 **Updating** 狀態，Rancher 會先停止 Kubernetes、還原 etcd，再重新啟動。整個過程大約四分鐘，請等到叢集再次顯示 **Active**。</span>
 
 🔍 任務 4：檢查保險庫
 ==========================
 
-<span lang="zh-TW" id="ch7.t4">再次開啟 <span no id="ch7.t4.c">rke2-single</span> 的叢集瀏覽器（可能需要重新整理頁面）。
-命名空間 <span no id="ch7.t4.ns">vault</span> 回來了，裡面的 ConfigMap
+<span lang="zh-TW" id="ch7.t4">再次開啟 <span no id="ch7.t4.c">rke2-single</span> 的叢集瀏覽器（可能需要重新整理頁面）。命名空間 <span no id="ch7.t4.ns">vault</span> 回來了，裡面的 ConfigMap
 <span no id="ch7.t4.cm">gold</span> 也在。按一下 **Check my work**。</span>
 
 💼 為什麼重要
 =================
 
-<span lang="zh-TW" id="ch7.why">在升級或進行有風險的變更之前，快照就是您的安全網。Rancher 會替它佈建的叢集排程拍快照
-（預設每 12 小時一次、保留 5 份），也能把快照送到相容 S3 的儲存空間，
-所以就算節點整個遺失，您仍然能夠還原。</span>
+<span lang="zh-TW" id="ch7.why">在升級或進行有風險的變更之前，快照就是您的安全網。Rancher 會替它佈建的叢集排程拍快照（預設每 12 小時一次、保留 5 份），也能把快照送到相容 S3 的儲存空間，所以就算節點整個遺失，您仍然能夠還原。</span>
 
 📚 更多資訊
 ===================

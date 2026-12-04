@@ -19,8 +19,7 @@ timelimit: 1500
 🚪 第 3 章：打開大門：Ingress 與儲存空間
 =================================================
 
-<span lang="zh-TW" id="ch3.story">您的網頁伺服器已經在跑了，但沒有人連得到它，而且它寫下的任何資料都會跟著 Pod 一起消失。
-這一章您要替它在網路上取個名字，再給它一顆專屬的磁碟，一樣是在
+<span lang="zh-TW" id="ch3.story">您的網頁伺服器已經在跑了，但沒有人連得到它，而且它寫下的任何資料都會跟著 Pod 一起消失。這一章您要替它在網路上取個名字，再給它一顆專屬的磁碟，一樣是在
 <span no id="ch3.k3s">k3s-single</span> 上進行。</span>
 
 <span lang="zh-TW" id="ch3.note">這個實驗環境的叢集位在實驗主機後方的私有網路中，因此要從 **Terminal**
@@ -30,8 +29,7 @@ timelimit: 1500
 ========================================
 
 <span lang="zh-TW" id="ch3.t1.a">在 <span no id="ch3.t1.c">k3s-single</span> 的叢集瀏覽器中，開啟
-**Workloads > Deployments**，在 <span no id="ch3.t1.d">web</span> 上選擇 **⋮ > Edit Config**。
-在容器區段找到 **Networking**，按一下 **Add Port or Service**，並設定：</span>
+**Workloads > Deployments**，在 <span no id="ch3.t1.d">web</span> 上選擇 **⋮ > Edit Config**。在容器區段找到 **Networking**，按一下 **Add Port or Service**，並設定：</span>
 
 | <span lang="zh-TW" id="ch3.t1.f">欄位</span> | <span lang="zh-TW" id="ch3.t1.v">值</span> |
 |---|---|
@@ -39,8 +37,7 @@ timelimit: 1500
 | <span lang="zh-TW" id="ch3.t1.n">Name</span> | <span no id="ch3.t1.nv">http</span> |
 | <span lang="zh-TW" id="ch3.t1.p">Private Container Port</span> | <span no id="ch3.t1.pv">80</span> |
 
-<span lang="zh-TW" id="ch3.t1.b">按一下 **Save**。Rancher 會替這個 Deployment 建立一個 Service（服務），
-您可以在 **Service Discovery > Services** 底下找到它。</span>
+<span lang="zh-TW" id="ch3.t1.b">按一下 **Save**。Rancher 會替這個 Deployment 建立一個 Service（服務），您可以在 **Service Discovery > Services** 底下找到它。</span>
 
 🌐 任務 2：建立 Ingress
 ============================
@@ -61,16 +58,14 @@ timelimit: 1500
 🔎 任務 3：敲敲門
 ============================
 
-<span lang="zh-TW" id="ch3.t3.a">開啟 **Terminal** 分頁，向叢集的 Ingress 控制器查詢您設定的主機名稱
-（<span no id="ch3.t3.ip">192.168.122.41</span> 是
+<span lang="zh-TW" id="ch3.t3.a">開啟 **Terminal** 分頁，向叢集的 Ingress 控制器查詢您設定的主機名稱（<span no id="ch3.t3.ip">192.168.122.41</span> 是
 <span no id="ch3.t3.c">k3s-single</span> 的節點）：</span>
 
 ```
 curl -H "Host: web.rodeo.lab" http://192.168.122.41/
 ```
 
-<span lang="zh-TW" id="ch3.t3.b">您會拿到 nginx 歡迎頁的 HTML：這個請求經過了 Ingress、Service，
-最後送到您的其中一個 Pod。</span>
+<span lang="zh-TW" id="ch3.t3.b">您會拿到 nginx 歡迎頁的 HTML：這個請求經過了 Ingress、Service，最後送到您的其中一個 Pod。</span>
 
 💾 任務 4：申請一顆磁碟
 =======================
@@ -93,8 +88,7 @@ curl -H "Host: web.rodeo.lab" http://192.168.122.41/
 <span lang="zh-TW" id="ch3.t5.a">再次編輯 Deployment <span no id="ch3.t5.d">web</span>
 （**⋮ > Edit Config**）。在 **Pod** 頁籤開啟 **Storage**，按一下 **Add Volume >
 Persistent Volume Claim**，申請（claim）選擇 <span no id="ch3.t5.pvc">web-data</span>。接著在
-**container-0** 頁籤開啟 **Storage**，按一下 **Select Volume**，選擇剛才加入的磁碟區，
-並在 **Mount Point** 輸入：</span>
+**container-0** 頁籤開啟 **Storage**，按一下 **Select Volume**，選擇剛才加入的磁碟區，並在 **Mount Point** 輸入：</span>
 
 ```
 /data
@@ -106,9 +100,7 @@ Persistent Volume Claim**，申請（claim）選擇 <span no id="ch3.t5.pvc">web
 💼 為什麼重要
 =================
 
-<span lang="zh-TW" id="ch3.why">Service、Ingress 和 PersistentVolumeClaim 是讓應用程式能被連到、
-又能保住資料的關鍵。Rancher 把它們依叢集集中顯示在同樣的位置，而 Storage Class 決定資料存放在哪裡：
-在這裡是節點上的一個資料夾，在正式環境則會是像 SUSE Storage 這樣的儲存系統。</span>
+<span lang="zh-TW" id="ch3.why">Service、Ingress 和 PersistentVolumeClaim 是讓應用程式能被連到、又能保住資料的關鍵。Rancher 把它們依叢集集中顯示在同樣的位置，而 Storage Class 決定資料存放在哪裡：在這裡是節點上的一個資料夾，在正式環境則會是像 SUSE Storage 這樣的儲存系統。</span>
 
 📚 更多資訊
 ===================

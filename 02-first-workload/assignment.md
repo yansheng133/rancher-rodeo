@@ -26,14 +26,12 @@ timelimit: 1500
 ===========================
 
 <span lang="zh-TW" id="ch2.t1">在 **☰** 選單的 **Explore Cluster** 底下，選擇
-<span no id="ch2.t1.c">k3s-single</span>。這就是叢集瀏覽器（cluster explorer）：
-這座叢集裡執行的所有東西，都依類別整理在左側選單中。</span>
+<span no id="ch2.t1.c">k3s-single</span>。這就是叢集瀏覽器（cluster explorer）：這座叢集裡執行的所有東西，都依類別整理在左側選單中。</span>
 
 📦 任務 2：建立 Deployment
 ==============================
 
-<span lang="zh-TW" id="ch2.t2.a">在左側選單開啟 **Workloads > Deployments**，按一下 **Create**。
-依下表填寫表單：</span>
+<span lang="zh-TW" id="ch2.t2.a">在左側選單開啟 **Workloads > Deployments**，按一下 **Create**。依下表填寫表單：</span>
 
 | <span lang="zh-TW" id="ch2.t2.f">欄位</span> | <span lang="zh-TW" id="ch2.t2.v">值</span> |
 |---|---|
@@ -48,15 +46,12 @@ timelimit: 1500
 📜 任務 3：查看記錄
 ========================
 
-<span lang="zh-TW" id="ch2.t3">按一下 Deployment <span no id="ch2.t3.n">web</span> 查看它的 Pod。
-在其中一個 Pod 上開啟 **⋮** 選單，選擇 **View Logs**，就會看到 nginx 啟動時的訊息。
-看完後關閉記錄視窗。</span>
+<span lang="zh-TW" id="ch2.t3">按一下 Deployment <span no id="ch2.t3.n">web</span> 查看它的 Pod。在其中一個 Pod 上開啟 **⋮** 選單，選擇 **View Logs**，就會看到 nginx 啟動時的訊息。看完後關閉記錄視窗。</span>
 
 🐚 任務 4：在容器裡開 shell
 ======================================
 
-<span lang="zh-TW" id="ch2.t4.a">在同一個 Pod 上開啟 **⋮ > Execute Shell**，瀏覽器裡會直接開出一個
-容器內的終端機。執行：</span>
+<span lang="zh-TW" id="ch2.t4.a">在同一個 Pod 上開啟 **⋮ > Execute Shell**，瀏覽器裡會直接開出一個容器內的終端機。執行：</span>
 
 ```
 nginx -v
@@ -73,9 +68,7 @@ nginx -v
 💼 為什麼重要
 =================
 
-<span lang="zh-TW" id="ch2.why">表單、記錄和 shell 在 Rancher 管理的每一座叢集上用法都一樣，
-所以開發人員不需要為每座叢集各準備一份 kubeconfig，就能部署和除錯。您剛才按的每一步，
-背後仍然是標準的 Kubernetes：在 Deployment 上選 **⋮ > Edit YAML**，就能看到 Rancher 替您寫了什麼。</span>
+<span lang="zh-TW" id="ch2.why">表單、記錄和 shell 在 Rancher 管理的每一座叢集上用法都一樣，所以開發人員不需要為每座叢集各準備一份 kubeconfig，就能部署和除錯。您剛才按的每一步，背後仍然是標準的 Kubernetes：在 Deployment 上選 **⋮ > Edit YAML**，就能看到 Rancher 替您寫了什麼。</span>
 
 📚 更多資訊
 ===================
