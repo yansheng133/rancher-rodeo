@@ -31,7 +31,7 @@ timelimit: 1500
 
 <span lang="zh-TW" id="ch3.t1.a">在 <span no id="ch3.t1.c">k3s-single</span> 的叢集瀏覽器中，開啟
 **Workloads > Deployments**，在 <span no id="ch3.t1.d">web</span> 上選擇 **⋮ > Edit Config**。
-在容器區段找到 **Networking**（或 **Ports**），按一下 **Add Port or Service**，並設定：</span>
+在容器區段找到 **Networking**，按一下 **Add Port or Service**，並設定：</span>
 
 | <span lang="zh-TW" id="ch3.t1.f">欄位</span> | <span lang="zh-TW" id="ch3.t1.v">值</span> |
 |---|---|
@@ -53,7 +53,8 @@ timelimit: 1500
 | <span lang="zh-TW" id="ch3.t2.n">Name</span> | <span no id="ch3.t2.nv">web</span> |
 | <span lang="zh-TW" id="ch3.t2.h">Request Host</span> | <span no id="ch3.t2.hv">web.rodeo.lab</span> |
 | <span lang="zh-TW" id="ch3.t2.p">Path</span> | <span no id="ch3.t2.pv">/</span> (Prefix) |
-| <span lang="zh-TW" id="ch3.t2.s">Target Service / Port</span> | <span lang="zh-TW" id="ch3.t2.sv"><span no id="ch3.t2.svn">web</span> 的 Service，埠 <span no id="ch3.t2.svp">80</span></span> |
+| <span lang="zh-TW" id="ch3.t2.s">Target Service</span> | <span no id="ch3.t2.svn">web</span> |
+| <span lang="zh-TW" id="ch3.t2.sp">Port</span> | <span no id="ch3.t2.svp">80</span> <span lang="zh-TW" id="ch3.t2.sv">（選好 Service 後，這個清單才會出現選項）</span> |
 
 <span lang="zh-TW" id="ch3.t2.b">按一下 **Create**。</span>
 
@@ -90,9 +91,10 @@ curl -H "Host: web.rodeo.lab" http://192.168.122.41/
 =========================
 
 <span lang="zh-TW" id="ch3.t5.a">再次編輯 Deployment <span no id="ch3.t5.d">web</span>
-（**⋮ > Edit Config**）。在 Pod 區段開啟 **Storage**，按一下 **Add Volume >
-Persistent Volume Claim**，選擇 <span no id="ch3.t5.pvc">web-data</span>。接著在容器區段的
-**Storage** 底下，把它掛載到：</span>
+（**⋮ > Edit Config**）。在 **Pod** 頁籤開啟 **Storage**，按一下 **Add Volume >
+Persistent Volume Claim**，申請（claim）選擇 <span no id="ch3.t5.pvc">web-data</span>。接著在
+**container-0** 頁籤開啟 **Storage**，按一下 **Select Volume**，選擇剛才加入的磁碟區，
+並在 **Mount Point** 輸入：</span>
 
 ```
 /data

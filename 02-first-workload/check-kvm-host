@@ -5,7 +5,7 @@ set -uo pipefail
 
 C=k3s-single
 if ! dk $C get namespace rodeo -o name >/dev/null 2>&1; then
-  fail "namespace rodeo does not exist on $C (create it from the Deployment form: Create a New Namespace)"; finish
+  fail "namespace rodeo does not exist on $C (create it from the Deployment form: Create a new Namespace)"; finish
 fi
 out=$(dk $C -n rodeo get deployment web -o jsonpath='{.spec.replicas} {.status.readyReplicas} {.spec.template.spec.containers[0].image}' 2>/dev/null)
 if [ -z "$out" ]; then fail "Deployment web not found in namespace rodeo on $C"; finish; fi

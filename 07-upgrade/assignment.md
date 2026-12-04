@@ -1,7 +1,7 @@
 ---
 slug: upgrade
 type: challenge
-title: '<span id="ch8.title" lang="zh-TW">⬆️ 第 8 章：升級不用怕</span>'
+title: '<span id="ch8.title" lang="zh-TW">⬆️ 第 7 章：升級不用怕</span>'
 teaser: <span id="ch8.teaser" lang="zh-TW">從 Rancher 介面把叢集升級到較新的 Kubernetes 修補版本，並觀察整個升級過程。</span>
 tabs:
 - title: SUSE Rancher Prime
@@ -16,12 +16,12 @@ tabs:
 difficulty: intermediate
 timelimit: 1200
 ---
-⬆️ 第 8 章：升級不用怕
+⬆️ 第 7 章：升級不用怕
 ==================================
 
 <span lang="zh-TW" id="ch8.story">Kubernetes 每隔幾週就會推出一個修補版本。因為 <span no id="ch8.c">rke2-single</span>
 是 Rancher 建立的，Rancher 也能替它升級：您選好版本，Rancher 就會逐一清空（drain）每個節點、
-升級，再讓它重新上線。您在第 7 章已經拍過快照，所以有退路。</span>
+升級，再讓它重新上線。您在第 6 章已經拍過快照，所以有退路。</span>
 
 🔎 任務 1：查看升級策略
 =======================================

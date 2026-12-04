@@ -27,11 +27,11 @@ timelimit: 1500
 🗂️ 任務 1：建立有配額的專案
 ========================================
 
-<span lang="zh-TW" id="ch4.t1.a">在 <span no id="ch4.t1.c">k3s-single</span> 的叢集瀏覽器中，開啟
+<span lang="zh-TW" id="ch4.t1.a">在 <span no id="ch4.t1.cl">k3s-single</span> 的叢集瀏覽器中，開啟
 **Cluster > Projects/Namespaces**，按一下 **Create Project**。將它命名為
 <span no id="ch4.t1.n">team-web</span>。</span>
 
-<span lang="zh-TW" id="ch4.t1.b">在 **Resource Quotas** 頁籤按兩次 **Add Resource**，並設定：</span>
+<span lang="zh-TW" id="ch4.t1.b">在 **Resource Quotas** 頁籤按兩次 **Add Resource**，從各自的清單選擇 **Resource Type**，並設定：</span>
 
 | <span lang="zh-TW" id="ch4.t1.r">Resource Type</span> | <span lang="zh-TW" id="ch4.t1.pl">Project Limit</span> | <span lang="zh-TW" id="ch4.t1.nl">Namespace Default Limit</span> |
 |---|---|---|
@@ -60,7 +60,7 @@ CPU 保留量設為 <span no id="ch4.t1.rcpu">50</span> mCPUs、記憶體保留�
 副本數 <span no id="ch4.t3.r">6</span>，映像檔為 <span no id="ch4.t3.i">nginx:1.29-alpine</span>。</span>
 
 <span lang="zh-TW" id="ch4.t3.b">6 個 Pod 中只有 4 個會啟動。開啟這個 Deployment，查看它的
-**Conditions** 或 **Events**：命名空間的配額是 256 MiB，只容得下四個 64 MiB 的容器，
+**Conditions** 或 **Recent Events**（清單上這個 Deployment 已經顯示為 **Error**，這是預期中的）：命名空間的配額是 256 MiB，只容得下四個 64 MiB 的容器，
 其餘的會被 Kubernetes 以 *exceeded quota* 拒絕。團隊能用的資源，不會超過您分配給它的量。</span>
 
 🤝 任務 4：邀請隊友

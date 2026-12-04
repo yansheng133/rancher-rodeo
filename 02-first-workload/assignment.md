@@ -37,7 +37,7 @@ timelimit: 1500
 
 | <span lang="zh-TW" id="ch2.t2.f">欄位</span> | <span lang="zh-TW" id="ch2.t2.v">值</span> |
 |---|---|
-| <span lang="zh-TW" id="ch2.t2.ns">Namespace</span> | <span lang="zh-TW" id="ch2.t2.nsv">**Create a New Namespace**，命名為 <span no id="ch2.ns">rodeo</span></span> |
+| <span lang="zh-TW" id="ch2.t2.ns">Namespace</span> | <span lang="zh-TW" id="ch2.t2.nsv">**Create a new Namespace**，命名為 <span no id="ch2.ns">rodeo</span></span> |
 | <span lang="zh-TW" id="ch2.t2.name">Name</span> | <span no id="ch2.name">web</span> |
 | <span lang="zh-TW" id="ch2.t2.rep">Replicas</span> | <span no id="ch2.rep">2</span> |
 | <span lang="zh-TW" id="ch2.t2.img">Container Image</span> | <span no id="ch2.img">nginx:1.29-alpine</span> |

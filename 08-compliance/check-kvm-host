@@ -1,5 +1,5 @@
 #!/bin/bash
-# Chapter 9 check: Rancher Compliance installed on rke2-ha and at least one finished ClusterScan.
+# Chapter 8 check: Rancher Compliance installed on rke2-ha and at least one finished ClusterScan.
 set -uo pipefail
 . "$(dirname "$0")/../lib/rancher.sh"
 

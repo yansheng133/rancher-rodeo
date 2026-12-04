@@ -1,5 +1,5 @@
 #!/bin/bash
-# Chapter 8 setup: remember the version rke2-single runs when the chapter starts.
+# Chapter 7 setup: remember the version rke2-single runs when the chapter starts.
 set -euo pipefail
 . "$(dirname "$0")/../lib/rancher.sh"
 dk rke2-single get nodes -o jsonpath='{.items[0].status.nodeInfo.kubeletVersion}' > "$STATE_DIR/ch8-start-version"

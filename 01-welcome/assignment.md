@@ -24,7 +24,7 @@ timelimit: 900
 這就是整個概念的核心。</span>
 
 <span lang="zh-TW" id="ch1.story2">接下來的幾章，您會部署應用程式、對外發布、讓多個團隊共用一座叢集、
-讓 Git 同時驅動兩座叢集，還會監控、備份、升級與稽核這些叢集，全部都在同一個地方完成。</span>
+讓 Git 同時驅動兩座叢集，還會備份、升級與稽核這些叢集，全部都在同一個地方完成。</span>
 
 🔐 登入資訊
 ==============
@@ -62,8 +62,10 @@ timelimit: 900
 您會在第 5 章用到這個標籤。</span>
 
 <span lang="zh-TW" id="ch1.t3.b">在 **Cluster Management** 中，找到 <span no id="ch1.t3.c1">rke2-single</span> 這一列，
-開啟 **⋮** 選單並選擇 **Edit Config**。展開 **Labels & Annotations**，按一下
-**Add Label**，鍵輸入 <span no id="ch1.t3.key">stage</span>、值輸入
+開啟 **⋮** 選單並選擇 **Edit Config**。畫面上關於重新佈建（reprovisioning）的黃色提示在這裡不適用：
+標籤不會改變節點上的任何東西。在 **Cluster Configuration** 下，從左側清單選擇
+**Labels & Annotations**。在 **Labels** 區塊（不是 **Annotations**）按一下
+**Add Label**，鍵（key）輸入 <span no id="ch1.t3.key">stage</span>、值輸入
 <span no id="ch1.t3.val">lab</span>，然後按一下 **Save**。</span>
 
 <span lang="zh-TW" id="ch1.t3.c">對 <span no id="ch1.t3.c2">rke2-ha</span> 做同樣的設定。

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Chapter 9 solve: install rancher-compliance on rke2-ha (newest chart for this Rancher release in
+# Chapter 8 solve: install rancher-compliance on rke2-ha (newest chart for this Rancher release in
 # rancher-charts) and run one scan with the newest rke2-cis profile.
 set -euo pipefail
 . "$(dirname "$0")/../lib/rancher.sh"

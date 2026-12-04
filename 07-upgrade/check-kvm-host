@@ -1,5 +1,5 @@
 #!/bin/bash
-# Chapter 8 check: rke2-single runs a newer Kubernetes than at the start of the chapter,
+# Chapter 7 check: rke2-single runs a newer Kubernetes than at the start of the chapter,
 # the node runs the version the cluster asks for, and the upgrade has finished.
 set -uo pipefail
 . "$(dirname "$0")/../lib/rancher.sh"

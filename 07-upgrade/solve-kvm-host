@@ -1,5 +1,5 @@
 #!/bin/bash
-# Chapter 8 solve: upgrade rke2-single to Rancher's default RKE2 version (the newest it offers
+# Chapter 7 solve: upgrade rke2-single to Rancher's default RKE2 version (the newest it offers
 # by default), when that is newer than what runs now.
 set -euo pipefail
 . "$(dirname "$0")/../lib/rancher.sh"

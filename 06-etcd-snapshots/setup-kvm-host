@@ -1,5 +1,5 @@
 #!/bin/bash
-# Chapter 7 setup: namespace vault with ConfigMap gold on rke2-single; remember the restore
+# Chapter 6 setup: namespace vault with ConfigMap gold on rke2-single; remember the restore
 # generation and the snapshots that exist now, so the check can tell new ones apart.
 set -euo pipefail
 . "$(dirname "$0")/../lib/rancher.sh"
