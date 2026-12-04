@@ -1,8 +1,8 @@
 ---
 slug: upgrade
 type: challenge
-title: '<span id="ch8.title" lang="en">⬆️ Chapter 8: Upgrade without fear</span>'
-teaser: <span id="ch8.teaser" lang="en">Upgrade a cluster to a newer Kubernetes patch release from the Rancher UI and watch it happen.</span>
+title: '<span id="ch8.title" lang="zh-TW">⬆️ 第 8 章：升級不用怕</span>'
+teaser: <span id="ch8.teaser" lang="zh-TW">從 Rancher 介面把叢集升級到較新的 Kubernetes 修補版本，並觀察整個升級過程。</span>
 tabs:
 - title: SUSE Rancher Prime
   type: service
@@ -16,46 +16,42 @@ tabs:
 difficulty: intermediate
 timelimit: 1200
 ---
-⬆️ Chapter 8: Upgrade without fear
+⬆️ 第 8 章：升級不用怕
 ==================================
 
-<span lang="en" id="ch8.story">Kubernetes ships a patch release every few weeks. Because Rancher created
-<span no id="ch8.c">rke2-single</span>, it can also upgrade it: you pick the version, Rancher drains,
-upgrades and brings back each node. You took a snapshot in Chapter 7, so you have a way back.</span>
+<span lang="zh-TW" id="ch8.story">Kubernetes 每隔幾週就會推出一個修補版本。因為 <span no id="ch8.c">rke2-single</span>
+是 Rancher 建立的，Rancher 也能替它升級：您選好版本，Rancher 就會逐一清空（drain）每個節點、
+升級，再讓它重新上線。您在第 7 章已經拍過快照，所以有退路。</span>
 
-🔎 Task 1: Look at the upgrade strategy
+🔎 任務 1：查看升級策略
 =======================================
 
-<span lang="en" id="ch8.t1">In **Cluster Management**, open the **⋮** menu of
-<span no id="ch8.t1.c">rke2-single</span> and choose **Edit Config**. Find **Upgrade Strategy** in the
-menu on the left: how many control plane and worker nodes Rancher upgrades at a time, and whether
-it drains them first. Leave it as it is.</span>
+<span lang="zh-TW" id="ch8.t1">在 **Cluster Management** 中，開啟 <span no id="ch8.t1.c">rke2-single</span>
+的 **⋮** 選單，選擇 **Edit Config**。在左側選單找到 **Upgrade Strategy**：這裡設定 Rancher
+一次升級幾個控制平面節點和工作節點，以及升級前是否先清空節點。保持原樣即可。</span>
 
-⬆️ Task 2: Pick a newer version
+⬆️ 任務 2：選擇較新的版本
 ===============================
 
-<span lang="en" id="ch8.t2">In the same form, under **Basics**, open the **Kubernetes Version** list. Note
-the version the cluster runs now, then choose the newest **patch** release of the same minor
-version (for example from <span no id="ch8.t2.a">v1.36.4+rke2r1</span> to
-<span no id="ch8.t2.b">v1.36.6+rke2r1</span>; the list may show newer ones). Click **Save**.</span>
+<span lang="zh-TW" id="ch8.t2">在同一個表單的 **Basics** 底下，開啟 **Kubernetes Version** 清單。先記下叢集目前執行的版本，
+再選擇同一個次要版本中最新的 **patch** 版本（例如從 <span no id="ch8.t2.a">v1.36.4+rke2r1</span> 升到
+<span no id="ch8.t2.b">v1.36.6+rke2r1</span>；清單中可能會出現更新的版本）。按一下 **Save**。</span>
 
-⏳ Task 3: Watch the rollout
+⏳ 任務 3：觀察升級過程
 ============================
 
-<span lang="en" id="ch8.t3">The cluster goes to **Updating**. Click its name and open the **Machines** tab
-to follow the node, or the **Conditions** tab for the details. With one node it takes about two
-minutes; with three nodes Rancher does them one by one. Wait until the cluster is **Active** and
-shows the new version, then click **Check my work**.</span>
+<span lang="zh-TW" id="ch8.t3">叢集會進入 **Updating** 狀態。按一下叢集名稱並開啟 **Machines** 頁籤追蹤節點狀態，
+或開啟 **Conditions** 頁籤查看細節。只有一個節點時大約需要兩分鐘；有三個節點時，Rancher 會一個一個升級。
+等到叢集顯示 **Active** 且版本已更新後，按一下 **Check my work**。</span>
 
-💼 Why it matters
+💼 為什麼重要
 =================
 
-<span lang="en" id="ch8.why">Upgrades stop being a project when the tool that created the cluster also
-upgrades it. Rancher's list only offers versions it supports, the upgrade strategy keeps workloads
-running on clusters with several nodes, and a snapshot taken first is your rollback.</span>
+<span lang="zh-TW" id="ch8.why">當建立叢集的工具也能負責升級，升級就不再是一個大工程。Rancher 的清單只列出它支援的版本，
+升級策略讓多節點叢集上的工作負載在升級期間持續執行，而事先拍好的快照就是您的退路。</span>
 
-📚 More information
+📚 更多資訊
 ===================
 
-- <span lang="en" id="ch8.more1">[Upgrading Kubernetes in Rancher](https://documentation.suse.com/cloudnative/rancher-manager/)</span>
-- <span lang="en" id="ch8.more2">[RKE2 release notes](https://docs.rke2.io/release-notes/)</span>
+- <span lang="zh-TW" id="ch8.more1">[在 Rancher 中升級 Kubernetes](https://documentation.suse.com/cloudnative/rancher-manager/)</span>
+- <span lang="zh-TW" id="ch8.more2">[RKE2 版本資訊](https://docs.rke2.io/release-notes/)</span>

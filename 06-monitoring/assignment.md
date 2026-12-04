@@ -1,8 +1,8 @@
 ---
 slug: monitoring
 type: challenge
-title: '<span id="ch6.title" lang="en">📊 Chapter 6: Watch your cluster: Monitoring</span>'
-teaser: <span id="ch6.teaser" lang="en">Install Monitoring from Apps, read your cluster in Grafana and write an alert rule that fires.</span>
+title: '<span id="ch6.title" lang="zh-TW">📊 第 6 章：看顧您的叢集：Monitoring</span>'
+teaser: <span id="ch6.teaser" lang="zh-TW">從 Apps 安裝 Monitoring，在 Grafana 中解讀叢集狀況，再寫一條會觸發的告警規則。</span>
 tabs:
 - title: SUSE Rancher Prime
   type: service
@@ -16,67 +16,65 @@ tabs:
 difficulty: intermediate
 timelimit: 1500
 ---
-📊 Chapter 6: Watch your cluster: Monitoring
+📊 第 6 章：看顧您的叢集：Monitoring
 ============================================
 
-<span lang="en" id="ch6.story">You cannot run what you cannot see. Rancher Monitoring packages Prometheus,
-Alertmanager and Grafana with dashboards and alerts ready for Kubernetes. You install it on
-<span no id="ch6.ha">rke2-ha</span>, the three-node cluster, the same way you would install any app.</span>
+<span lang="zh-TW" id="ch6.story">看不見的東西就管不好。Rancher Monitoring 把 Prometheus、Alertmanager 和 Grafana
+打包在一起，並附上為 Kubernetes 準備好的儀表板與告警。您要把它安裝在三節點叢集
+<span no id="ch6.ha">rke2-ha</span> 上，方式就跟安裝任何應用程式一樣。</span>
 
-🧩 Task 1: Install Monitoring from Apps
+🧩 任務 1：從 Apps 安裝 Monitoring
 =======================================
 
-<span lang="en" id="ch6.t1.a">Open the cluster explorer of <span no id="ch6.t1.c">rke2-ha</span>, then
-**Apps > Charts**. Search for **Monitoring**, open it and click **Install**. Keep the defaults,
-click **Next**, then **Install**.</span>
+<span lang="zh-TW" id="ch6.t1.a">開啟 <span no id="ch6.t1.c">rke2-ha</span> 的叢集瀏覽器，再開啟
+**Apps > Charts**。搜尋 **Monitoring**，開啟後按一下 **Install**。保留預設值，
+按一下 **Next**，再按 **Install**。</span>
 
-<span lang="en" id="ch6.t1.b">A window shows the Helm log. Wait until it ends with
-<span no id="ch6.t1.ok">SUCCESS</span> (about two minutes). A new **Monitoring** entry appears in the
-left menu.</span>
+<span lang="zh-TW" id="ch6.t1.b">畫面上會出現一個顯示 Helm 記錄的視窗。等到最後出現
+<span no id="ch6.t1.ok">SUCCESS</span>（約兩分鐘）。左側選單會多出一個 **Monitoring** 項目。</span>
 
-📈 Task 2: Open Grafana
+📈 任務 2：開啟 Grafana
 =======================
 
-<span lang="en" id="ch6.t2">Open **Monitoring** in the left menu and click **Grafana**. Grafana opens in a
-new browser tab, already signed in through Rancher. Open **Dashboards** and choose
-**Kubernetes / Compute Resources / Cluster**: CPU and memory of the whole cluster, per namespace.
-Find <span no id="ch6.t2.ns">cattle-monitoring-system</span>, the namespace you just installed.</span>
+<span lang="zh-TW" id="ch6.t2">在左側選單開啟 **Monitoring**，按一下 **Grafana**。Grafana 會在新的瀏覽器分頁中開啟，
+並已透過 Rancher 自動登入。開啟 **Dashboards**，選擇
+**Kubernetes / Compute Resources / Cluster**：這裡依命名空間列出整座叢集的 CPU 與記憶體用量。
+找找 <span no id="ch6.t2.ns">cattle-monitoring-system</span>，也就是您剛才安裝的命名空間。</span>
 
-🚨 Task 3: Write an alert rule
+🚨 任務 3：撰寫告警規則
 ==============================
 
-<span lang="en" id="ch6.t3.a">Back in Rancher, open **Monitoring > Advanced > PrometheusRules** and click
-**Create**:</span>
+<span lang="zh-TW" id="ch6.t3.a">回到 Rancher，開啟 **Monitoring > Advanced > PrometheusRules**，按一下
+**Create**：</span>
 
-| <span lang="en" id="ch6.t3.f">Field</span> | <span lang="en" id="ch6.t3.v">Value</span> |
+| <span lang="zh-TW" id="ch6.t3.f">欄位</span> | <span lang="zh-TW" id="ch6.t3.v">值</span> |
 |---|---|
-| <span lang="en" id="ch6.t3.ns">Namespace</span> | <span no id="ch6.t3.nsv">cattle-monitoring-system</span> |
-| <span lang="en" id="ch6.t3.n">Name</span> | <span no id="ch6.t3.nv">rodeo-rules</span> |
-| <span lang="en" id="ch6.t3.g">Rule Group Name</span> | <span no id="ch6.t3.gv">rodeo</span> |
-| <span lang="en" id="ch6.t3.a2">Alert Name</span> | <span no id="ch6.t3.av">RodeoAlwaysFiring</span> |
-| <span lang="en" id="ch6.t3.e">PromQL Expression</span> | <span no id="ch6.t3.ev">vector(1)</span> |
-| <span lang="en" id="ch6.t3.s">Severity label</span> | <span no id="ch6.t3.sv">warning</span> |
+| <span lang="zh-TW" id="ch6.t3.ns">Namespace</span> | <span no id="ch6.t3.nsv">cattle-monitoring-system</span> |
+| <span lang="zh-TW" id="ch6.t3.n">Name</span> | <span no id="ch6.t3.nv">rodeo-rules</span> |
+| <span lang="zh-TW" id="ch6.t3.g">Rule Group Name</span> | <span no id="ch6.t3.gv">rodeo</span> |
+| <span lang="zh-TW" id="ch6.t3.a2">Alert Name</span> | <span no id="ch6.t3.av">RodeoAlwaysFiring</span> |
+| <span lang="zh-TW" id="ch6.t3.e">PromQL Expression</span> | <span no id="ch6.t3.ev">vector(1)</span> |
+| <span lang="zh-TW" id="ch6.t3.s">Severity 標籤</span> | <span no id="ch6.t3.sv">warning</span> |
 
-<span lang="en" id="ch6.t3.b">The expression is always true, so the alert fires right away: a safe way to
-see the whole path. Click **Create**.</span>
+<span lang="zh-TW" id="ch6.t3.b">這個運算式永遠成立，所以告警會立刻觸發：這是安全地走完整條告警路徑的好方法。
+按一下 **Create**。</span>
 
-🔔 Task 4: See it fire
+🔔 任務 4：看它觸發
 ======================
 
-<span lang="en" id="ch6.t4">Open **Monitoring** and click **Alertmanager**. After a minute or two,
-<span no id="ch6.t4.a">RodeoAlwaysFiring</span> shows up next to the alerts Monitoring ships with. In a real
-cluster you would route it to e-mail, Slack or a pager with an **AlertmanagerConfig**. Click
-**Check my work**.</span>
+<span lang="zh-TW" id="ch6.t4">開啟 **Monitoring**，按一下 **Alertmanager**。一兩分鐘後，
+<span no id="ch6.t4.a">RodeoAlwaysFiring</span> 會出現在 Monitoring 內建的告警旁邊。在實際的叢集中，
+您會用 **AlertmanagerConfig** 把它轉送到電子郵件、Slack 或呼叫器。按一下
+**Check my work**。</span>
 
-💼 Why it matters
+💼 為什麼重要
 =================
 
-<span lang="en" id="ch6.why">Monitoring is installed per cluster from the same Apps page as any other chart,
-and the same rules and dashboards work on every cluster. Because it is plain Prometheus, your
-rules, dashboards and alert routes are Kubernetes resources you can keep in Git and roll out with
-Fleet.</span>
+<span lang="zh-TW" id="ch6.why">Monitoring 是以叢集為單位，從和其他 chart 相同的 Apps 頁面安裝，
+同樣的規則和儀表板在每座叢集上都能使用。因為它就是標準的 Prometheus，您的規則、儀表板和告警轉送設定
+都是 Kubernetes 資源，可以放進 Git，再用 Fleet 部署出去。</span>
 
-📚 More information
+📚 更多資訊
 ===================
 
-- <span lang="en" id="ch6.more1">[Prometheus alerting rules](https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/)</span>
+- <span lang="zh-TW" id="ch6.more1">[Prometheus 告警規則](https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/)</span>

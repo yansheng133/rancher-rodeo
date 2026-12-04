@@ -1,5 +1,13 @@
 # Rancher Rodeo: a SUSE Rancher Prime workshop track
 
+> **繁體中文版（zh-TW 分支）**
+>
+> 這個分支是本工作坊的台灣繁體中文版。九個章節（`NN-*/assignment.md`）的說明文字已翻成繁體中文，
+> 檔案結構與 `<span id="...">` 的 id 都和英文版（`main`）一致；`<span no>` 裡的內容、指令與程式碼區塊
+> 保持英文原樣。Rancher 介面本身是英文，所以文中以粗體標示的按鈕、選單與欄位名稱也保留英文，
+> 方便您對照畫面操作。設定 player 時，把 `--track-ref` 指向本分支的 commit 即可使用繁中版。
+> 以下為英文原文說明。
+
 Nine hands-on chapters for the `rancher` profile of [rodeo-cli](https://github.com/avaleror/rodeo-cli):
 SUSE Rancher Prime on K3s managing three downstream clusters (`k3s-single`, `rke2-single`,
 `rke2-ha`). Students follow the chapters in the rodeo player; each chapter has a check that

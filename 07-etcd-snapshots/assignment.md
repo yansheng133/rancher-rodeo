@@ -1,8 +1,8 @@
 ---
 slug: etcd-snapshots
 type: challenge
-title: '<span id="ch7.title" lang="en">⏪ Chapter 7: Time travel with etcd snapshots</span>'
-teaser: <span id="ch7.teaser" lang="en">Take a snapshot of a cluster, delete something precious, then bring the whole cluster back to before.</span>
+title: '<span id="ch7.title" lang="zh-TW">⏪ 第 7 章：用 etcd 快照穿越時空</span>'
+teaser: <span id="ch7.teaser" lang="zh-TW">替叢集拍一份快照，刪掉一樣珍貴的東西，再把整座叢集還原到刪除之前。</span>
 tabs:
 - title: SUSE Rancher Prime
   type: service
@@ -16,54 +16,54 @@ tabs:
 difficulty: intermediate
 timelimit: 1800
 ---
-⏪ Chapter 7: Time travel with etcd snapshots
+⏪ 第 7 章：用 etcd 快照穿越時空
 ============================================
 
-<span lang="en" id="ch7.story">Everything a Kubernetes cluster knows lives in etcd. Rancher can snapshot
-etcd for the clusters it created and restore one with a few clicks. On
-<span no id="ch7.c">rke2-single</span> there is a namespace called <span no id="ch7.ns">vault</span>
-holding a ConfigMap named <span no id="ch7.cm">gold</span>. You are about to lose it, on purpose.</span>
+<span lang="zh-TW" id="ch7.story">Kubernetes 叢集知道的一切都存在 etcd 裡。對於 Rancher 建立的叢集，Rancher 可以替 etcd
+拍快照，並且只要按幾下就能還原。在 <span no id="ch7.c">rke2-single</span> 上有一個名為
+<span no id="ch7.ns">vault</span> 的命名空間，裡面放著一個名為 <span no id="ch7.cm">gold</span>
+的 ConfigMap。您即將弄丟它，而且是故意的。</span>
 
-📸 Task 1: Take a snapshot
+📸 任務 1：拍一份快照
 ==========================
 
-<span lang="en" id="ch7.t1">From the **☰** menu, open **Cluster Management** and click
-<span no id="ch7.t1.c">rke2-single</span>. Open the **Snapshots** tab and click **Snapshot Now**. After
-about a minute a new snapshot appears, its name starting with
-<span no id="ch7.t1.n">on-demand</span>, state **Active**. It is stored on the node itself.</span>
+<span lang="zh-TW" id="ch7.t1">在 **☰** 選單中開啟 **Cluster Management**，按一下
+<span no id="ch7.t1.c">rke2-single</span>。開啟 **Snapshots** 頁籤，按一下 **Snapshot Now**。
+大約一分鐘後會出現一份新的快照，名稱以 <span no id="ch7.t1.n">on-demand</span> 開頭，
+狀態為 **Active**。快照就儲存在節點本身上。</span>
 
-💥 Task 2: Lose the gold
+💥 任務 2：弄丟黃金
 ========================
 
-<span lang="en" id="ch7.t2">Open the cluster explorer of <span no id="ch7.t2.c">rke2-single</span>, go to
-**Cluster > Projects/Namespaces**, find <span no id="ch7.t2.ns">vault</span>, open its **⋮** menu and
-choose **Delete**, then confirm. The namespace and the ConfigMap in it are gone.</span>
+<span lang="zh-TW" id="ch7.t2">開啟 <span no id="ch7.t2.c">rke2-single</span> 的叢集瀏覽器，前往
+**Cluster > Projects/Namespaces**，找到 <span no id="ch7.t2.ns">vault</span>，開啟它的 **⋮** 選單，
+選擇 **Delete** 並確認。這個命名空間和裡面的 ConfigMap 就不見了。</span>
 
-⏪ Task 3: Restore the snapshot
+⏪ 任務 3：還原快照
 ===============================
 
-<span lang="en" id="ch7.t3.a">Back in **Cluster Management > rke2-single > Snapshots**, open the **⋮** menu
-of the snapshot you took in Task 1 and choose **Restore**. Keep **Only etcd** selected and click
-**Restore**.</span>
+<span lang="zh-TW" id="ch7.t3.a">回到 **Cluster Management > rke2-single > Snapshots**，開啟您在任務 1
+拍的那份快照的 **⋮** 選單，選擇 **Restore**。保持選取 **Only etcd**，然後按一下
+**Restore**。</span>
 
-<span lang="en" id="ch7.t3.b">The cluster goes into **Updating** while Rancher stops Kubernetes, restores
-etcd and starts it again. It takes about four minutes; wait until the cluster is **Active** again.</span>
+<span lang="zh-TW" id="ch7.t3.b">叢集會進入 **Updating** 狀態，Rancher 會先停止 Kubernetes、還原 etcd，
+再重新啟動。整個過程大約四分鐘，請等到叢集再次顯示 **Active**。</span>
 
-🔍 Task 4: Check the vault
+🔍 任務 4：檢查保險庫
 ==========================
 
-<span lang="en" id="ch7.t4">Open the cluster explorer of <span no id="ch7.t4.c">rke2-single</span> again (you
-may need to reload the page). The namespace <span no id="ch7.t4.ns">vault</span> is back, with the
-ConfigMap <span no id="ch7.t4.cm">gold</span> in it. Click **Check my work**.</span>
+<span lang="zh-TW" id="ch7.t4">再次開啟 <span no id="ch7.t4.c">rke2-single</span> 的叢集瀏覽器（可能需要重新整理頁面）。
+命名空間 <span no id="ch7.t4.ns">vault</span> 回來了，裡面的 ConfigMap
+<span no id="ch7.t4.cm">gold</span> 也在。按一下 **Check my work**。</span>
 
-💼 Why it matters
+💼 為什麼重要
 =================
 
-<span lang="en" id="ch7.why">A snapshot is the safety net before an upgrade or a risky change. Rancher
-schedules snapshots for the clusters it provisions (every 12 hours by default, keeping 5) and can
-send them to S3-compatible storage, so you can restore even when a node is lost.</span>
+<span lang="zh-TW" id="ch7.why">在升級或進行有風險的變更之前，快照就是您的安全網。Rancher 會替它佈建的叢集排程拍快照
+（預設每 12 小時一次、保留 5 份），也能把快照送到相容 S3 的儲存空間，
+所以就算節點整個遺失，您仍然能夠還原。</span>
 
-📚 More information
+📚 更多資訊
 ===================
 
-- <span lang="en" id="ch7.more1">[Backing up and restoring RKE2 and K3s clusters](https://documentation.suse.com/cloudnative/rancher-manager/)</span>
+- <span lang="zh-TW" id="ch7.more1">[備份與還原 RKE2 和 K3s 叢集](https://documentation.suse.com/cloudnative/rancher-manager/)</span>

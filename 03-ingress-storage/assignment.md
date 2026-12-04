@@ -1,8 +1,8 @@
 ---
 slug: ingress-storage
 type: challenge
-title: '<span id="ch3.title" lang="en">🚪 Chapter 3: Open the doors: Ingress and storage</span>'
-teaser: <span id="ch3.teaser" lang="en">Publish your web server with an Ingress and give it a disk that outlives its Pods.</span>
+title: '<span id="ch3.title" lang="zh-TW">🚪 第 3 章：打開大門：Ingress 與儲存空間</span>'
+teaser: <span id="ch3.teaser" lang="zh-TW">用 Ingress 對外發布您的網頁伺服器，並給它一顆比 Pod 活得更久的磁碟。</span>
 tabs:
 - title: SUSE Rancher Prime
   type: service
@@ -16,101 +16,100 @@ tabs:
 difficulty: basic
 timelimit: 1500
 ---
-🚪 Chapter 3: Open the doors: Ingress and storage
+🚪 第 3 章：打開大門：Ingress 與儲存空間
 =================================================
 
-<span lang="en" id="ch3.story">Your web server runs, but nobody can reach it, and anything it writes
-disappears with its Pods. In this chapter you give it a name on the network and a disk of its own,
-still on <span no id="ch3.k3s">k3s-single</span>.</span>
+<span lang="zh-TW" id="ch3.story">您的網頁伺服器已經在跑了，但沒有人連得到它，而且它寫下的任何資料都會跟著 Pod 一起消失。
+這一章您要替它在網路上取個名字，再給它一顆專屬的磁碟，一樣是在
+<span no id="ch3.k3s">k3s-single</span> 上進行。</span>
 
-<span lang="en" id="ch3.note">This lab's clusters live on a private network behind the lab host, so you
-test the Ingress from the **Terminal** tab, which runs on that host.</span>
+<span lang="zh-TW" id="ch3.note">這個實驗環境的叢集位在實驗主機後方的私有網路中，因此要從 **Terminal**
+分頁測試 Ingress，這個分頁就是在那台主機上執行的。</span>
 
-🔌 Task 1: Give the Deployment a Service
+🔌 任務 1：替 Deployment 建立 Service
 ========================================
 
-<span lang="en" id="ch3.t1.a">In the cluster explorer of <span no id="ch3.t1.c">k3s-single</span>, open
-**Workloads > Deployments**, and on <span no id="ch3.t1.d">web</span> choose **⋮ > Edit Config**.
-In the container section, find **Networking** (or **Ports**), click **Add Port or Service** and set:</span>
+<span lang="zh-TW" id="ch3.t1.a">在 <span no id="ch3.t1.c">k3s-single</span> 的叢集瀏覽器中，開啟
+**Workloads > Deployments**，在 <span no id="ch3.t1.d">web</span> 上選擇 **⋮ > Edit Config**。
+在容器區段找到 **Networking**（或 **Ports**），按一下 **Add Port or Service**，並設定：</span>
 
-| <span lang="en" id="ch3.t1.f">Field</span> | <span lang="en" id="ch3.t1.v">Value</span> |
+| <span lang="zh-TW" id="ch3.t1.f">欄位</span> | <span lang="zh-TW" id="ch3.t1.v">值</span> |
 |---|---|
-| <span lang="en" id="ch3.t1.st">Service Type</span> | <span no id="ch3.t1.stv">Cluster IP</span> |
-| <span lang="en" id="ch3.t1.n">Name</span> | <span no id="ch3.t1.nv">http</span> |
-| <span lang="en" id="ch3.t1.p">Private Container Port</span> | <span no id="ch3.t1.pv">80</span> |
+| <span lang="zh-TW" id="ch3.t1.st">Service Type</span> | <span no id="ch3.t1.stv">Cluster IP</span> |
+| <span lang="zh-TW" id="ch3.t1.n">Name</span> | <span no id="ch3.t1.nv">http</span> |
+| <span lang="zh-TW" id="ch3.t1.p">Private Container Port</span> | <span no id="ch3.t1.pv">80</span> |
 
-<span lang="en" id="ch3.t1.b">Click **Save**. Rancher creates a Service for the Deployment. You find it
-under **Service Discovery > Services**.</span>
+<span lang="zh-TW" id="ch3.t1.b">按一下 **Save**。Rancher 會替這個 Deployment 建立一個 Service（服務），
+您可以在 **Service Discovery > Services** 底下找到它。</span>
 
-🌐 Task 2: Create an Ingress
+🌐 任務 2：建立 Ingress
 ============================
 
-<span lang="en" id="ch3.t2.a">Open **Service Discovery > Ingresses** and click **Create**:</span>
+<span lang="zh-TW" id="ch3.t2.a">開啟 **Service Discovery > Ingresses**，按一下 **Create**：</span>
 
-| <span lang="en" id="ch3.t2.f">Field</span> | <span lang="en" id="ch3.t2.v">Value</span> |
+| <span lang="zh-TW" id="ch3.t2.f">欄位</span> | <span lang="zh-TW" id="ch3.t2.v">值</span> |
 |---|---|
-| <span lang="en" id="ch3.t2.ns">Namespace</span> | <span no id="ch3.t2.nsv">rodeo</span> |
-| <span lang="en" id="ch3.t2.n">Name</span> | <span no id="ch3.t2.nv">web</span> |
-| <span lang="en" id="ch3.t2.h">Request Host</span> | <span no id="ch3.t2.hv">web.rodeo.lab</span> |
-| <span lang="en" id="ch3.t2.p">Path</span> | <span no id="ch3.t2.pv">/</span> (Prefix) |
-| <span lang="en" id="ch3.t2.s">Target Service / Port</span> | <span lang="en" id="ch3.t2.sv">the Service of <span no id="ch3.t2.svn">web</span>, port <span no id="ch3.t2.svp">80</span></span> |
+| <span lang="zh-TW" id="ch3.t2.ns">Namespace</span> | <span no id="ch3.t2.nsv">rodeo</span> |
+| <span lang="zh-TW" id="ch3.t2.n">Name</span> | <span no id="ch3.t2.nv">web</span> |
+| <span lang="zh-TW" id="ch3.t2.h">Request Host</span> | <span no id="ch3.t2.hv">web.rodeo.lab</span> |
+| <span lang="zh-TW" id="ch3.t2.p">Path</span> | <span no id="ch3.t2.pv">/</span> (Prefix) |
+| <span lang="zh-TW" id="ch3.t2.s">Target Service / Port</span> | <span lang="zh-TW" id="ch3.t2.sv"><span no id="ch3.t2.svn">web</span> 的 Service，埠 <span no id="ch3.t2.svp">80</span></span> |
 
-<span lang="en" id="ch3.t2.b">Click **Create**.</span>
+<span lang="zh-TW" id="ch3.t2.b">按一下 **Create**。</span>
 
-🔎 Task 3: Knock on the door
+🔎 任務 3：敲敲門
 ============================
 
-<span lang="en" id="ch3.t3.a">Open the **Terminal** tab and ask the cluster's Ingress controller for
-your host name (<span no id="ch3.t3.ip">192.168.122.41</span> is the
-<span no id="ch3.t3.c">k3s-single</span> node):</span>
+<span lang="zh-TW" id="ch3.t3.a">開啟 **Terminal** 分頁，向叢集的 Ingress 控制器查詢您設定的主機名稱
+（<span no id="ch3.t3.ip">192.168.122.41</span> 是
+<span no id="ch3.t3.c">k3s-single</span> 的節點）：</span>
 
 ```
 curl -H "Host: web.rodeo.lab" http://192.168.122.41/
 ```
 
-<span lang="en" id="ch3.t3.b">You get the HTML of the nginx welcome page: the request went through the
-Ingress, the Service and on to one of your Pods.</span>
+<span lang="zh-TW" id="ch3.t3.b">您會拿到 nginx 歡迎頁的 HTML：這個請求經過了 Ingress、Service，
+最後送到您的其中一個 Pod。</span>
 
-💾 Task 4: Claim a disk
+💾 任務 4：申請一顆磁碟
 =======================
 
-<span lang="en" id="ch3.t4.a">Open **Storage > PersistentVolumeClaims** and click **Create**:</span>
+<span lang="zh-TW" id="ch3.t4.a">開啟 **Storage > PersistentVolumeClaims**，按一下 **Create**：</span>
 
-| <span lang="en" id="ch3.t4.f">Field</span> | <span lang="en" id="ch3.t4.v">Value</span> |
+| <span lang="zh-TW" id="ch3.t4.f">欄位</span> | <span lang="zh-TW" id="ch3.t4.v">值</span> |
 |---|---|
-| <span lang="en" id="ch3.t4.ns">Namespace</span> | <span no id="ch3.t4.nsv">rodeo</span> |
-| <span lang="en" id="ch3.t4.n">Name</span> | <span no id="ch3.t4.nv">web-data</span> |
-| <span lang="en" id="ch3.t4.sc">Storage Class</span> | <span no id="ch3.t4.scv">local-path</span> |
-| <span lang="en" id="ch3.t4.sz">Request Storage</span> | <span no id="ch3.t4.szv">1 GiB</span> |
+| <span lang="zh-TW" id="ch3.t4.ns">Namespace</span> | <span no id="ch3.t4.nsv">rodeo</span> |
+| <span lang="zh-TW" id="ch3.t4.n">Name</span> | <span no id="ch3.t4.nv">web-data</span> |
+| <span lang="zh-TW" id="ch3.t4.sc">Storage Class</span> | <span no id="ch3.t4.scv">local-path</span> |
+| <span lang="zh-TW" id="ch3.t4.sz">Request Storage</span> | <span no id="ch3.t4.szv">1 GiB</span> |
 
-<span lang="en" id="ch3.t4.b">Click **Create**. The claim shows **Pending**: that is expected.
-<span no id="ch3.t4.lp">local-path</span> only creates the volume once a Pod uses it.</span>
+<span lang="zh-TW" id="ch3.t4.b">按一下 **Create**。這個申請（claim）會顯示 **Pending**，這是正常的：
+<span no id="ch3.t4.lp">local-path</span> 要等到有 Pod 使用它時，才會真正建立磁碟區。</span>
 
-📎 Task 5: Mount the disk
+📎 任務 5：掛載磁碟
 =========================
 
-<span lang="en" id="ch3.t5.a">Edit the Deployment <span no id="ch3.t5.d">web</span> again
-(**⋮ > Edit Config**). In the Pod section, open **Storage**, click **Add Volume >
-Persistent Volume Claim** and pick <span no id="ch3.t5.pvc">web-data</span>. Then, in the container
-section under **Storage**, mount it at:</span>
+<span lang="zh-TW" id="ch3.t5.a">再次編輯 Deployment <span no id="ch3.t5.d">web</span>
+（**⋮ > Edit Config**）。在 Pod 區段開啟 **Storage**，按一下 **Add Volume >
+Persistent Volume Claim**，選擇 <span no id="ch3.t5.pvc">web-data</span>。接著在容器區段的
+**Storage** 底下，把它掛載到：</span>
 
 ```
 /data
 ```
 
-<span lang="en" id="ch3.t5.b">Click **Save**. Rancher rolls the Pods out again; the claim turns
-**Bound**. Then click **Check my work**.</span>
+<span lang="zh-TW" id="ch3.t5.b">按一下 **Save**。Rancher 會重新推出 Pod，申請的狀態會變成
+**Bound**。完成後按一下 **Check my work**。</span>
 
-💼 Why it matters
+💼 為什麼重要
 =================
 
-<span lang="en" id="ch3.why">Services, Ingresses and volume claims are how an app becomes reachable and
-keeps its data. Rancher shows them per cluster in the same place, and the Storage Class decides
-where the data lives: here a folder on the node, in production a storage system such as SUSE
-Storage.</span>
+<span lang="zh-TW" id="ch3.why">Service、Ingress 和 PersistentVolumeClaim 是讓應用程式能被連到、
+又能保住資料的關鍵。Rancher 把它們依叢集集中顯示在同樣的位置，而 Storage Class 決定資料存放在哪裡：
+在這裡是節點上的一個資料夾，在正式環境則會是像 SUSE Storage 這樣的儲存系統。</span>
 
-📚 More information
+📚 更多資訊
 ===================
 
-- <span lang="en" id="ch3.more1">[Kubernetes Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/)</span>
-- <span lang="en" id="ch3.more2">[Persistent volumes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/)</span>
+- <span lang="zh-TW" id="ch3.more1">[Kubernetes Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/)</span>
+- <span lang="zh-TW" id="ch3.more2">[持久性磁碟區（Persistent Volumes）](https://kubernetes.io/docs/concepts/storage/persistent-volumes/)</span>

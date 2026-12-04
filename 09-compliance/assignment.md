@@ -1,8 +1,8 @@
 ---
 slug: compliance
 type: challenge
-title: '<span id="ch9.title" lang="en">🛡️ Chapter 9: Prove it: Compliance scans</span>'
-teaser: <span id="ch9.teaser" lang="en">Scan a cluster against a CIS Kubernetes benchmark profile and find out what failed and why.</span>
+title: '<span id="ch9.title" lang="zh-TW">🛡️ 第 9 章：拿出證據：合規掃描</span>'
+teaser: <span id="ch9.teaser" lang="zh-TW">依 CIS Kubernetes 基準設定檔掃描叢集，找出哪些項目沒通過，以及原因。</span>
 tabs:
 - title: SUSE Rancher Prime
   type: service
@@ -16,47 +16,44 @@ tabs:
 difficulty: intermediate
 timelimit: 1200
 ---
-🛡️ Chapter 9: Prove it: Compliance scans
+🛡️ 第 9 章：拿出證據：合規掃描
 ========================================
 
-<span lang="en" id="ch9.story">"Is this cluster hardened?" is a question auditors ask and screenshots do not
-answer. Rancher Compliance runs the checks of a CIS Kubernetes benchmark on every node of a
-cluster and gives you a report you can read, filter and download. You scan
-<span no id="ch9.c">rke2-ha</span>.</span>
+<span lang="zh-TW" id="ch9.story">「這座叢集有沒有做好強化？」這是稽核人員一定會問、而截圖回答不了的問題。
+Rancher Compliance 會在叢集的每個節點上執行 CIS Kubernetes 基準的檢查項目，
+產出一份可以閱讀、篩選和下載的報告。您要掃描的是
+<span no id="ch9.c">rke2-ha</span>。</span>
 
-🧩 Task 1: Install Rancher Compliance
+🧩 任務 1：安裝 Rancher Compliance
 =====================================
 
-<span lang="en" id="ch9.t1">In the cluster explorer of <span no id="ch9.t1.c">rke2-ha</span>, open
-**Apps > Charts**, search for **Compliance**, open **Rancher Compliance** and click **Install**. Keep
-the defaults and install. When the Helm log shows <span no id="ch9.t1.ok">SUCCESS</span>, a
-**Compliance** entry appears in the left menu.</span>
+<span lang="zh-TW" id="ch9.t1">在 <span no id="ch9.t1.c">rke2-ha</span> 的叢集瀏覽器中，開啟
+**Apps > Charts**，搜尋 **Compliance**，開啟 **Rancher Compliance** 並按一下 **Install**。
+保留預設值並安裝。等 Helm 記錄顯示 <span no id="ch9.t1.ok">SUCCESS</span> 後，左側選單會多出一個
+**Compliance** 項目。</span>
 
-🔍 Task 2: Run a scan
+🔍 任務 2：執行掃描
 =====================
 
-<span lang="en" id="ch9.t2">Open **Compliance > Scans** and click **Create**. As the scan profile choose
-<span no id="ch9.t2.p">rke2-cis-2.0-profile</span> (or the newest <span no id="ch9.t2.p2">rke2-cis</span>
-profile in the list) and click **Create**. The scan runs on all three nodes and finishes in about
-two minutes.</span>
+<span lang="zh-TW" id="ch9.t2">開啟 **Compliance > Scans**，按一下 **Create**。掃描設定檔選擇
+<span no id="ch9.t2.p">rke2-cis-2.0-profile</span>（或清單中最新的 <span no id="ch9.t2.p2">rke2-cis</span>
+設定檔），然後按一下 **Create**。掃描會在三個節點上執行，大約兩分鐘完成。</span>
 
-📋 Task 3: Read the report
+📋 任務 3：解讀報告
 ==========================
 
-<span lang="en" id="ch9.t3">Open the finished scan. The summary counts the checks that passed, failed,
-gave a warning or do not apply. Filter on **Fail** and open one of the failed checks: it says what
-was tested, what was found and how to fix it. Most failures on this lab cluster come from settings
-a hardened profile expects and a test cluster does not need. Click **Check my work**.</span>
+<span lang="zh-TW" id="ch9.t3">開啟已完成的掃描。摘要會統計通過、未通過、出現警告與不適用的檢查項目數量。
+篩選 **Fail** 並開啟其中一個未通過的項目：裡面會說明檢查了什麼、發現了什麼，以及如何修正。
+這座實驗叢集上的未通過項目，大多是強化設定檔要求、但測試叢集用不到的設定。按一下 **Check my work**。</span>
 
-💼 Why it matters
+💼 為什麼重要
 =================
 
-<span lang="en" id="ch9.why">Compliance turns "we think it is hardened" into a report you can rerun after
-every change, schedule, and hand to an auditor. It runs the same way on every cluster Rancher
-manages, so you can compare them side by side.</span>
+<span lang="zh-TW" id="ch9.why">Compliance 把「我們覺得應該有強化」變成一份報告：每次變更後都能重跑、可以排程，
+也能直接交給稽核人員。它在 Rancher 管理的每座叢集上執行方式都一樣，讓您能把各叢集並排比較。</span>
 
-📚 More information
+📚 更多資訊
 ===================
 
-- <span lang="en" id="ch9.more1">[CIS Kubernetes Benchmarks](https://www.cisecurity.org/benchmark/kubernetes)</span>
-- <span lang="en" id="ch9.more2">[RKE2 hardening guide](https://docs.rke2.io/security/hardening_guide)</span>
+- <span lang="zh-TW" id="ch9.more1">[CIS Kubernetes 基準](https://www.cisecurity.org/benchmark/kubernetes)</span>
+- <span lang="zh-TW" id="ch9.more2">[RKE2 強化指南](https://docs.rke2.io/security/hardening_guide)</span>

@@ -1,8 +1,8 @@
 ---
 slug: welcome
 type: challenge
-title: '<span id="ch1.title" lang="en">🤠 Chapter 1: Welcome to the Rancher rodeo</span>'
-teaser: <span id="ch1.teaser" lang="en">Log in to SUSE Rancher Prime, meet the three clusters it runs for you and tag the two that will ride together later.</span>
+title: '<span id="ch1.title" lang="zh-TW">🤠 第 1 章：歡迎來到 Rancher 牛仔競技場</span>'
+teaser: <span id="ch1.teaser" lang="zh-TW">登入 SUSE Rancher Prime，認識它替您管理的三座叢集，並替之後要一起出場的兩座叢集加上標籤。</span>
 tabs:
 - title: SUSE Rancher Prime
   type: service
@@ -16,67 +16,67 @@ tabs:
 difficulty: basic
 timelimit: 900
 ---
-🤠 Chapter 1: Welcome to the Rancher rodeo
-==========================================
+🤠 第 1 章：歡迎來到 Rancher 牛仔競技場
+========================================
 
-<span lang="en" id="ch1.story1">Welcome to the rodeo. In this lab you have your own SUSE Rancher Prime,
-and it already runs three Kubernetes clusters for you. One person, one Rancher, many clusters:
-that is the whole idea.</span>
+<span lang="zh-TW" id="ch1.story1">歡迎來到牛仔競技場！在這個實驗環境裡，您有一套專屬的 SUSE Rancher Prime，
+而且它已經替您執行著三座 Kubernetes 叢集。一個人、一套 Rancher、管理多座叢集：
+這就是整個概念的核心。</span>
 
-<span lang="en" id="ch1.story2">Over the next chapters you will deploy apps, publish them, share a cluster
-between teams, let Git drive two clusters, watch, back up, upgrade and audit them, all from one place.</span>
+<span lang="zh-TW" id="ch1.story2">接下來的幾章，您會部署應用程式、對外發布、讓多個團隊共用一座叢集、
+讓 Git 同時驅動兩座叢集，還會監控、備份、升級與稽核這些叢集，全部都在同一個地方完成。</span>
 
-🔐 Credentials
+🔐 登入資訊
 ==============
 
-<span lang="en" id="ch1.creds">Open **Credentials** in the header of this page. Log in to Rancher with the
-user <span no id="ch1.user">admin</span> and the password shown there.</span>
+<span lang="zh-TW" id="ch1.creds">請開啟本頁上方的 **Credentials**。使用帳號
+<span no id="ch1.user">admin</span> 與該處顯示的密碼登入 Rancher。</span>
 
-🔑 Task 1: Log in
+🔑 任務 1：登入
 =================
 
-<span lang="en" id="ch1.t1.a">Open the **SUSE Rancher Prime** tab and log in. You land on the **Home** page,
-which lists every cluster this Rancher manages.</span>
+<span lang="zh-TW" id="ch1.t1.a">開啟 **SUSE Rancher Prime** 分頁並登入。登入後會進入 **Home** 頁面，
+這裡列出這套 Rancher 管理的所有叢集。</span>
 
-🗺️ Task 2: Meet your clusters
+🗺️ 任務 2：認識您的叢集
 =============================
 
-<span lang="en" id="ch1.t2.a">Open the **☰** menu at the top left and choose **Cluster Management**.
-You should see three clusters in the **Active** state, plus <span no id="ch1.local">local</span>,
-the cluster Rancher itself runs on:</span>
+<span lang="zh-TW" id="ch1.t2.a">開啟左上角的 **☰** 選單，選擇 **Cluster Management**。
+您應該會看到三座狀態為 **Active** 的叢集，另外還有 <span no id="ch1.local">local</span>，
+也就是 Rancher 本身所在的叢集：</span>
 
-| <span lang="en" id="ch1.t2.col1">Cluster</span> | <span lang="en" id="ch1.t2.col2">Distribution</span> | <span lang="en" id="ch1.t2.col3">Nodes</span> |
+| <span lang="zh-TW" id="ch1.t2.col1">叢集</span> | <span lang="zh-TW" id="ch1.t2.col2">發行版</span> | <span lang="zh-TW" id="ch1.t2.col3">節點數</span> |
 |---|---|---|
 | <span no id="ch1.c1">k3s-single</span> | <span no id="ch1.d1">K3s</span> | 1 |
 | <span no id="ch1.c2">rke2-single</span> | <span no id="ch1.d2">RKE2</span> | 1 |
 | <span no id="ch1.c3">rke2-ha</span> | <span no id="ch1.d3">RKE2</span> | 3 |
 
-<span lang="en" id="ch1.t2.b">Click a cluster name and look around: its nodes, its Kubernetes version
-and the **Machines** list. Rancher created all three clusters for you, so it can also upgrade,
-back up and scale them.</span>
+<span lang="zh-TW" id="ch1.t2.b">按一下任一個叢集名稱四處看看：它的節點、Kubernetes 版本，
+以及 **Machines** 清單。這三座叢集都是 Rancher 替您建立的，所以 Rancher 也能替它們升級、
+備份和擴充規模。</span>
 
-🏷️ Task 3: Tag your RKE2 clusters
+🏷️ 任務 3：替 RKE2 叢集加上標籤
 =================================
 
-<span lang="en" id="ch1.t3.a">Labels on clusters let Rancher pick clusters by what they are, not by
-name. You will use this label in Chapter 5.</span>
+<span lang="zh-TW" id="ch1.t3.a">叢集上的標籤（label）讓 Rancher 依叢集的性質來挑選叢集，而不是依名稱。
+您會在第 5 章用到這個標籤。</span>
 
-<span lang="en" id="ch1.t3.b">In **Cluster Management**, on the row of <span no id="ch1.t3.c1">rke2-single</span>,
-open the **⋮** menu and choose **Edit Config**. Open **Labels & Annotations**, click
-**Add Label**, enter the key <span no id="ch1.t3.key">stage</span> and the value
-<span no id="ch1.t3.val">lab</span>, then click **Save**.</span>
+<span lang="zh-TW" id="ch1.t3.b">在 **Cluster Management** 中，找到 <span no id="ch1.t3.c1">rke2-single</span> 這一列，
+開啟 **⋮** 選單並選擇 **Edit Config**。展開 **Labels & Annotations**，按一下
+**Add Label**，鍵輸入 <span no id="ch1.t3.key">stage</span>、值輸入
+<span no id="ch1.t3.val">lab</span>，然後按一下 **Save**。</span>
 
-<span lang="en" id="ch1.t3.c">Do the same for <span no id="ch1.t3.c2">rke2-ha</span>. Leave
-<span no id="ch1.t3.c3">k3s-single</span> without the label. Then click **Check my work**.</span>
+<span lang="zh-TW" id="ch1.t3.c">對 <span no id="ch1.t3.c2">rke2-ha</span> 做同樣的設定。
+<span no id="ch1.t3.c3">k3s-single</span> 則不要加這個標籤。完成後按一下 **Check my work**。</span>
 
-💼 Why it matters
+💼 為什麼重要
 =================
 
-<span lang="en" id="ch1.why">Rancher gives you one login, one place and one way of working for every
-cluster, wherever it runs. Labels turn "these three clusters" into "every cluster in the lab
-stage", which is how you manage ten or a thousand clusters the same way.</span>
+<span lang="zh-TW" id="ch1.why">不論叢集在哪裡執行，Rancher 都讓您用同一組帳號、在同一個地方、
+以同一套方式管理。標籤把「這三座叢集」變成「所有屬於 lab 階段的叢集」，
+這正是用同樣方式管理十座甚至一千座叢集的關鍵。</span>
 
-📚 More information
+📚 更多資訊
 ===================
 
-- <span lang="en" id="ch1.more1">[Rancher Prime documentation](https://documentation.suse.com/cloudnative/rancher-manager/)</span>
+- <span lang="zh-TW" id="ch1.more1">[Rancher Prime 官方文件](https://documentation.suse.com/cloudnative/rancher-manager/)</span>

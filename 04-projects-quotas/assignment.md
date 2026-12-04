@@ -1,8 +1,8 @@
 ---
 slug: projects-quotas
 type: challenge
-title: '<span id="ch4.title" lang="en">👥 Chapter 4: Teams, quotas and roles</span>'
-teaser: <span id="ch4.teaser" lang="en">Give a team its own project, cap what it may use and invite a teammate, without giving away the whole cluster.</span>
+title: '<span id="ch4.title" lang="zh-TW">👥 第 4 章：團隊、配額與角色</span>'
+teaser: <span id="ch4.teaser" lang="zh-TW">給團隊一個專屬的專案、限制它能用多少資源，再邀請一位隊友加入，而不必交出整座叢集。</span>
 tabs:
 - title: SUSE Rancher Prime
   type: service
@@ -16,69 +16,69 @@ tabs:
 difficulty: intermediate
 timelimit: 1500
 ---
-👥 Chapter 4: Teams, quotas and roles
+👥 第 4 章：團隊、配額與角色
 =====================================
 
-<span lang="en" id="ch4.story">Clusters are shared. A Rancher **project** groups namespaces for one team,
-so you can set limits and permissions once for all of them. Your teammate
-<span no id="ch4.alice">alice</span> already has a Rancher account; in this chapter you give her a
-project on <span no id="ch4.k3s">k3s-single</span> and nothing more.</span>
+<span lang="zh-TW" id="ch4.story">叢集通常是共用的。Rancher 的 **project**（專案）把屬於同一個團隊的命名空間
+集合在一起，讓您只要設定一次，限制和權限就套用到全部命名空間。您的隊友
+<span no id="ch4.alice">alice</span> 已經有 Rancher 帳號了；這一章您要在
+<span no id="ch4.k3s">k3s-single</span> 上給她一個專案，而且只給這個專案。</span>
 
-🗂️ Task 1: Create a project with a quota
+🗂️ 任務 1：建立有配額的專案
 ========================================
 
-<span lang="en" id="ch4.t1.a">In the cluster explorer of <span no id="ch4.t1.c">k3s-single</span>, open
-**Cluster > Projects/Namespaces** and click **Create Project**. Name it
-<span no id="ch4.t1.n">team-web</span>.</span>
+<span lang="zh-TW" id="ch4.t1.a">在 <span no id="ch4.t1.c">k3s-single</span> 的叢集瀏覽器中，開啟
+**Cluster > Projects/Namespaces**，按一下 **Create Project**。將它命名為
+<span no id="ch4.t1.n">team-web</span>。</span>
 
-<span lang="en" id="ch4.t1.b">On the **Resource Quotas** tab, click **Add Resource** twice and set:</span>
+<span lang="zh-TW" id="ch4.t1.b">在 **Resource Quotas** 頁籤按兩次 **Add Resource**，並設定：</span>
 
-| <span lang="en" id="ch4.t1.r">Resource Type</span> | <span lang="en" id="ch4.t1.pl">Project Limit</span> | <span lang="en" id="ch4.t1.nl">Namespace Default Limit</span> |
+| <span lang="zh-TW" id="ch4.t1.r">Resource Type</span> | <span lang="zh-TW" id="ch4.t1.pl">Project Limit</span> | <span lang="zh-TW" id="ch4.t1.nl">Namespace Default Limit</span> |
 |---|---|---|
 | <span no id="ch4.t1.cpu">CPU Limit</span> | <span no id="ch4.t1.cpuv1">1000</span> mCPUs | <span no id="ch4.t1.cpuv2">500</span> mCPUs |
 | <span no id="ch4.t1.mem">Memory Limit</span> | <span no id="ch4.t1.memv1">512</span> MiB | <span no id="ch4.t1.memv2">256</span> MiB |
 
-<span lang="en" id="ch4.t1.c">On the **Container Default Resource Limit** tab, set the CPU limit to
-<span no id="ch4.t1.dcpu">100</span> mCPUs, the memory limit to <span no id="ch4.t1.dmem">64</span> MiB,
-the CPU reservation to <span no id="ch4.t1.rcpu">50</span> mCPUs and the memory reservation to
-<span no id="ch4.t1.rmem">32</span> MiB. Containers that do not say what they need get these values,
-so the quota can count them. Click **Create**.</span>
+<span lang="zh-TW" id="ch4.t1.c">在 **Container Default Resource Limit** 頁籤，把 CPU 上限設為
+<span no id="ch4.t1.dcpu">100</span> mCPUs、記憶體上限設為 <span no id="ch4.t1.dmem">64</span> MiB、
+CPU 保留量設為 <span no id="ch4.t1.rcpu">50</span> mCPUs、記憶體保留量設為
+<span no id="ch4.t1.rmem">32</span> MiB。沒有宣告資源需求的容器會套用這些值，
+配額才算得到它們。按一下 **Create**。</span>
 
-📁 Task 2: Give the team a namespace
+📁 任務 2：給團隊一個命名空間
 ====================================
 
-<span lang="en" id="ch4.t2">On the **Projects/Namespaces** page, find the project
-<span no id="ch4.t2.p">team-web</span> and click **Create Namespace** in its row. Name the namespace
-<span no id="ch4.t2.n">team-web-apps</span> and click **Create**. It gets the namespace default limits
-of the project.</span>
+<span lang="zh-TW" id="ch4.t2">在 **Projects/Namespaces** 頁面找到專案
+<span no id="ch4.t2.p">team-web</span>，在它那一列按一下 **Create Namespace**。將命名空間命名為
+<span no id="ch4.t2.n">team-web-apps</span>，然後按一下 **Create**。這個命名空間會套用專案設定的
+命名空間預設上限。</span>
 
-🚧 Task 3: Hit the ceiling
+🚧 任務 3：撞到天花板
 ==========================
 
-<span lang="en" id="ch4.t3.a">Create a Deployment (**Workloads > Deployments > Create**) in the namespace
-<span no id="ch4.t3.ns">team-web-apps</span>, named <span no id="ch4.t3.n">busy</span>, with
-<span no id="ch4.t3.r">6</span> replicas and the image <span no id="ch4.t3.i">nginx:1.29-alpine</span>.</span>
+<span lang="zh-TW" id="ch4.t3.a">在命名空間 <span no id="ch4.t3.ns">team-web-apps</span> 中建立一個 Deployment
+（**Workloads > Deployments > Create**），名稱為 <span no id="ch4.t3.n">busy</span>，
+副本數 <span no id="ch4.t3.r">6</span>，映像檔為 <span no id="ch4.t3.i">nginx:1.29-alpine</span>。</span>
 
-<span lang="en" id="ch4.t3.b">Only 4 of the 6 Pods start. Open the Deployment and look at its
-**Conditions** or **Events**: the namespace quota of 256 MiB allows four containers of 64 MiB, and
-Kubernetes refuses the rest with *exceeded quota*. The team cannot take more than you gave it.</span>
+<span lang="zh-TW" id="ch4.t3.b">6 個 Pod 中只有 4 個會啟動。開啟這個 Deployment，查看它的
+**Conditions** 或 **Events**：命名空間的配額是 256 MiB，只容得下四個 64 MiB 的容器，
+其餘的會被 Kubernetes 以 *exceeded quota* 拒絕。團隊能用的資源，不會超過您分配給它的量。</span>
 
-🤝 Task 4: Invite a teammate
+🤝 任務 4：邀請隊友
 ============================
 
-<span lang="en" id="ch4.t4">Back on **Projects/Namespaces**, open the **⋮** menu of
-<span no id="ch4.t4.p">team-web</span> and choose **Edit Config**. On the **Members** tab, click **Add**,
-search for <span no id="ch4.t4.u">alice</span>, choose the role **Member** and click **Add**, then
-**Save**. Alice can now deploy in the team's namespaces, and only there. Click **Check my work**.</span>
+<span lang="zh-TW" id="ch4.t4">回到 **Projects/Namespaces**，開啟 <span no id="ch4.t4.p">team-web</span>
+的 **⋮** 選單並選擇 **Edit Config**。在 **Members** 頁籤按一下 **Add**，
+搜尋 <span no id="ch4.t4.u">alice</span>，角色選擇 **Member**，按一下 **Add**，再按
+**Save**。現在 Alice 可以在這個團隊的命名空間裡部署，而且只能在這裡。按一下 **Check my work**。</span>
 
-💼 Why it matters
+💼 為什麼重要
 =================
 
-<span lang="en" id="ch4.why">Projects are a Rancher idea on top of Kubernetes namespaces: one place to set
-quotas, default limits and who may do what for a whole team. Rancher turns them into ordinary
-ResourceQuotas, LimitRanges and RoleBindings in every namespace of the project.</span>
+<span lang="zh-TW" id="ch4.why">專案是 Rancher 在 Kubernetes 命名空間之上加的一層概念：在同一個地方，
+替整個團隊設定配額、預設上限，以及誰可以做什麼。Rancher 會把這些設定轉成專案內每個命名空間裡
+一般的 ResourceQuota、LimitRange 和 RoleBinding。</span>
 
-📚 More information
+📚 更多資訊
 ===================
 
-- <span lang="en" id="ch4.more1">[Projects and namespaces in Rancher](https://documentation.suse.com/cloudnative/rancher-manager/)</span>
+- <span lang="zh-TW" id="ch4.more1">[Rancher 的專案與命名空間](https://documentation.suse.com/cloudnative/rancher-manager/)</span>
