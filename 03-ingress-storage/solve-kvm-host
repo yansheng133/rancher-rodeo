@@ -5,7 +5,7 @@ set -euo pipefail
 C=k3s-single
 dk $C -n rodeo get service web >/dev/null 2>&1 || dk $C -n rodeo expose deployment web --port=80 --name=web
 dk $C -n rodeo get ingress web >/dev/null 2>&1 || dk $C -n rodeo create ingress web --rule='web.rodeo.lab/*=web:80'
-_ssh "kubectl --kubeconfig <(kubectl --kubeconfig ${LOCAL_KUBECONFIG} -n fleet-default get secret ${C}-kubeconfig -o jsonpath='{.data.value}' | base64 -d) apply -f -" <<'Y'
+dk $C -n rodeo get pvc web-data >/dev/null 2>&1 || _ssh "kubectl --kubeconfig <(kubectl --kubeconfig ${LOCAL_KUBECONFIG} -n fleet-default get secret ${C}-kubeconfig -o jsonpath='{.data.value}' | base64 -d) apply -f -" <<'Y'
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata: {name: web-data, namespace: rodeo}
@@ -14,9 +14,18 @@ spec:
   storageClassName: local-path
   resources: {requests: {storage: 1Gi}}
 Y
-if ! dk $C -n rodeo get deployment web -o jsonpath='{.spec.template.spec.volumes[*].persistentVolumeClaim.claimName}' | grep -qw web-data; then
-  dk $C -n rodeo patch deployment web --type=json -p='[
-    {"op":"add","path":"/spec/template/spec/volumes","value":[{"name":"web-data","persistentVolumeClaim":{"claimName":"web-data"}}]},
-    {"op":"add","path":"/spec/template/spec/containers/0/volumeMounts","value":[{"name":"web-data","mountPath":"/data"}]}]'
+vols=$(dk $C -n rodeo get deployment web -o jsonpath='{.spec.template.spec.volumes[*].name}')
+mnts=$(dk $C -n rodeo get deployment web -o jsonpath='{.spec.template.spec.containers[0].volumeMounts[*].name}')
+claim_vol=$(dk $C -n rodeo get deployment web -o jsonpath='{range .spec.template.spec.volumes[?(@.persistentVolumeClaim.claimName=="web-data")]}{.name}{end}')
+if [ -z "$claim_vol" ]; then
+  claim_vol=web-data
+  if [ -z "$vols" ]; then op='{"op":"add","path":"/spec/template/spec/volumes","value":[{"name":"web-data","persistentVolumeClaim":{"claimName":"web-data"}}]}'
+  else op='{"op":"add","path":"/spec/template/spec/volumes/-","value":{"name":"web-data","persistentVolumeClaim":{"claimName":"web-data"}}}'; fi
+  dk $C -n rodeo patch deployment web --type=json -p="[$op]"
+fi
+if ! dk $C -n rodeo get deployment web -o jsonpath="{range .spec.template.spec.containers[0].volumeMounts[?(@.name==\"$claim_vol\")]}{.mountPath}{end}" | grep -q .; then
+  if [ -z "$mnts" ]; then op="{\"op\":\"add\",\"path\":\"/spec/template/spec/containers/0/volumeMounts\",\"value\":[{\"name\":\"$claim_vol\",\"mountPath\":\"/data\"}]}"
+  else op="{\"op\":\"add\",\"path\":\"/spec/template/spec/containers/0/volumeMounts/-\",\"value\":{\"name\":\"$claim_vol\",\"mountPath\":\"/data\"}}"; fi
+  dk $C -n rodeo patch deployment web --type=json -p="[$op]"
 fi
 dk $C -n rodeo rollout status deployment web --timeout=180s

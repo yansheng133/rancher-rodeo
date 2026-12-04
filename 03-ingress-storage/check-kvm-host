@@ -18,7 +18,10 @@ case "$phase" in
   Pending) fail "web-data is still Pending: mount it in the Deployment web (Task 5), local-path binds it then";;
   *) fail "PersistentVolumeClaim web-data not found in namespace rodeo";;
 esac
-claims=$(dk $C -n rodeo get deployment web -o jsonpath='{.spec.template.spec.volumes[*].persistentVolumeClaim.claimName}' 2>/dev/null)
-case " $claims " in *" web-data "*) ok "Deployment web mounts web-data";;
-  *) fail "Deployment web does not use the claim web-data yet (Edit Config > Storage > Add Volume)";; esac
+vol=$(dk $C -n rodeo get deployment web -o jsonpath='{range .spec.template.spec.volumes[?(@.persistentVolumeClaim.claimName=="web-data")]}{.name}{end}' 2>/dev/null)
+mnt=""
+[ -n "$vol" ] && mnt=$(dk $C -n rodeo get deployment web -o jsonpath="{range .spec.template.spec.containers[0].volumeMounts[?(@.name==\"$vol\")]}{.mountPath}{end}" 2>/dev/null)
+if [ -z "$vol" ]; then fail "Deployment web does not use the claim web-data yet (Edit Config > Pod > Storage > Add Volume)"
+elif [ -z "$mnt" ]; then fail "the volume is in the Pod but not mounted in the container (container-0 > Storage > Select Volume, Mount Point /data)"
+else ok "Deployment web mounts web-data at $mnt"; fi
 finish

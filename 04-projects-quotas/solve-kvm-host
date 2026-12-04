@@ -18,12 +18,24 @@ spec:
   containerDefaultResourceLimit: {limitsCpu: "100m", limitsMemory: "64Mi", requestsCpu: "50m", requestsMemory: "32Mi"}
 Y
 )
-  sleep 5
 fi
+lk -n "$CID" patch projects.management.cattle.io "$P" --type merge -p '{"spec":{
+  "resourceQuota":{"limit":{"limitsCpu":"1000m","limitsMemory":"512Mi"}},
+  "namespaceDefaultResourceQuota":{"limit":{"limitsCpu":"500m","limitsMemory":"256Mi"}},
+  "containerDefaultResourceLimit":{"limitsCpu":"100m","limitsMemory":"64Mi","requestsCpu":"50m","requestsMemory":"32Mi"}}}'
 dk $C get namespace team-web-apps >/dev/null 2>&1 || dk $C create namespace team-web-apps
 dk $C annotate --overwrite namespace team-web-apps "field.cattle.io/projectId=$CID:$P"
-sleep 10
+# Rancher adds the ResourceQuota and the LimitRange to the namespace a few seconds later;
+# Pods created before that are not limited.
+for i in $(seq 1 30); do
+  [ -n "$(dk $C -n team-web-apps get resourcequota -o name 2>/dev/null)" ] && \
+  [ -n "$(dk $C -n team-web-apps get limitrange -o name 2>/dev/null)" ] && break
+  sleep 4
+done
+ready=$(dk $C -n team-web-apps get deployment busy -o jsonpath='{.status.readyReplicas}' 2>/dev/null || true)
+if [ "${ready:-0}" -ge 6 ]; then dk $C -n team-web-apps delete deployment busy --wait=true; fi
 dk $C -n team-web-apps get deployment busy >/dev/null 2>&1 || dk $C -n team-web-apps create deployment busy --image=nginx:1.29-alpine --replicas=6
+dk $C -n team-web-apps scale deployment busy --replicas=6
 U=$(lk get users.management.cattle.io -o jsonpath='{range .items[?(@.username=="alice")]}{.metadata.name}{end}')
 BNS=$(lk -n "$CID" get projects.management.cattle.io "$P" -o jsonpath='{.status.backingNamespace}' 2>/dev/null); BNS=${BNS:-$P}
 if ! lk get projectroletemplatebindings.management.cattle.io -A -o jsonpath="{range .items[?(@.userName==\"$U\")]}{.projectName}{\"|\"}{.roleTemplateName}{\" \"}{end}" | tr ' ' '\n' | grep -qx "$CID:$P|project-member"; then
