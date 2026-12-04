@@ -1,0 +1,24 @@
+#!/bin/bash
+# Chapter 3 check: Ingress web.rodeo.lab answers 200 through k3s-single's Ingress controller;
+# PVC rodeo/web-data is Bound and mounted by Deployment web.
+set -uo pipefail
+. "$(dirname "$0")/../lib/rancher.sh"
+
+C=k3s-single
+hosts=$(dk $C -n rodeo get ingress -o jsonpath='{range .items[*]}{.spec.rules[*].host}{" "}{end}' 2>/dev/null)
+case " $hosts " in *" web.rodeo.lab "*) ok "an Ingress in rodeo serves web.rodeo.lab";;
+  *) fail "no Ingress in namespace rodeo with the host web.rodeo.lab (Service Discovery > Ingresses > Create)";; esac
+code=$(curl -s -o /dev/null -m 10 -w '%{http_code}' -H 'Host: web.rodeo.lab' http://192.168.122.41/)
+if [ "$code" = "200" ]; then ok "curl -H 'Host: web.rodeo.lab' http://192.168.122.41/ returns 200"
+else fail "the Ingress answers HTTP $code instead of 200: check that it points at the Service of web on port 80"; fi
+
+phase=$(dk $C -n rodeo get pvc web-data -o jsonpath='{.status.phase}' 2>/dev/null)
+case "$phase" in
+  Bound) ok "PersistentVolumeClaim web-data is Bound";;
+  Pending) fail "web-data is still Pending: mount it in the Deployment web (Task 5), local-path binds it then";;
+  *) fail "PersistentVolumeClaim web-data not found in namespace rodeo";;
+esac
+claims=$(dk $C -n rodeo get deployment web -o jsonpath='{.spec.template.spec.volumes[*].persistentVolumeClaim.claimName}' 2>/dev/null)
+case " $claims " in *" web-data "*) ok "Deployment web mounts web-data";;
+  *) fail "Deployment web does not use the claim web-data yet (Edit Config > Storage > Add Volume)";; esac
+finish

@@ -1,0 +1,16 @@
+#!/bin/bash
+# Chapter 2 check: Deployment rodeo/web on k3s-single, nginx image, 3 of 3 ready.
+set -uo pipefail
+. "$(dirname "$0")/../lib/rancher.sh"
+
+C=k3s-single
+if ! dk $C get namespace rodeo -o name >/dev/null 2>&1; then
+  fail "namespace rodeo does not exist on $C (create it from the Deployment form: Create a New Namespace)"; finish
+fi
+out=$(dk $C -n rodeo get deployment web -o jsonpath='{.spec.replicas} {.status.readyReplicas} {.spec.template.spec.containers[0].image}' 2>/dev/null)
+if [ -z "$out" ]; then fail "Deployment web not found in namespace rodeo on $C"; finish; fi
+read -r want ready image <<<"$out"
+case "$image" in *nginx*) ok "web runs $image";; *) fail "web should run an nginx image (found: $image)";; esac
+if [ "${want:-0}" -ge 3 ]; then ok "web is scaled to $want replicas"; else fail "web has $want replicas: scale it to 3 (the + button on the Deployment page)"; fi
+if [ "${ready:-0}" -ge 3 ]; then ok "$ready Pods are ready"; else fail "only ${ready:-0} Pods are ready yet: wait a few seconds and check again"; fi
+finish

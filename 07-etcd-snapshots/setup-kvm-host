@@ -1,0 +1,10 @@
+#!/bin/bash
+# Chapter 7 setup: namespace vault with ConfigMap gold on rke2-single; remember the restore
+# generation and the snapshots that exist now, so the check can tell new ones apart.
+set -euo pipefail
+. "$(dirname "$0")/../lib/rancher.sh"
+C=rke2-single
+dk $C get namespace vault >/dev/null 2>&1 || dk $C create namespace vault
+dk $C -n vault get configmap gold >/dev/null 2>&1 || dk $C -n vault create configmap gold --from-literal=bars=24
+lk -n fleet-default get clusters.provisioning.cattle.io $C -o jsonpath='{.spec.rkeConfig.etcdSnapshotRestore.generation}' > "$STATE_DIR/ch7-restore-gen"
+lk -n fleet-default get etcdsnapshots.rke.cattle.io -l rke.cattle.io/cluster-name=$C -o jsonpath='{range .items[*]}{.metadata.name}{"\n"}{end}' > "$STATE_DIR/ch7-snaps-before"

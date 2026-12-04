@@ -1,0 +1,8 @@
+#!/bin/bash
+# Chapter 1 solve: label the RKE2 clusters stage=lab.
+set -euo pipefail
+. "$(dirname "$0")/../lib/rancher.sh"
+for c in rke2-single rke2-ha; do
+  lk -n fleet-default label --overwrite clusters.provisioning.cattle.io "$c" stage=lab
+done
+lk -n fleet-default label clusters.provisioning.cattle.io k3s-single stage- >/dev/null 2>&1 || true

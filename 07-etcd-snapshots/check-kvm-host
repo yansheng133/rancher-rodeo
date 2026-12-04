@@ -1,0 +1,26 @@
+#!/bin/bash
+# Chapter 7 check: a new on-demand snapshot of rke2-single, a restore asked for since the chapter
+# started and finished (Updated condition True), and vault/gold back.
+# Note: status.ready stays true during a restore, so it is not used here.
+set -uo pipefail
+. "$(dirname "$0")/../lib/rancher.sh"
+
+C=rke2-single
+new=$(lk -n fleet-default get etcdsnapshots.rke.cattle.io -l rke.cattle.io/cluster-name=$C \
+      -o jsonpath='{range .items[*]}{.metadata.name}{" "}{.snapshotFile.status}{"\n"}{end}' 2>/dev/null \
+      | grep on-demand | grep -v -x -F -f <(sed 's/$/ successful/' "$STATE_DIR/ch7-snaps-before" 2>/dev/null) | grep -c ' successful$')
+if [ "${new:-0}" -ge 1 ]; then ok "you took an on-demand snapshot of $C"
+else fail "no new on-demand snapshot of $C yet (Cluster Management > $C > Snapshots > Snapshot Now)"; fi
+
+before=$(cat "$STATE_DIR/ch7-restore-gen" 2>/dev/null); before=${before:-0}
+st=$(lk -n fleet-default get clusters.provisioning.cattle.io $C -o jsonpath='{.spec.rkeConfig.etcdSnapshotRestore.generation}|{.status.conditions[?(@.type=="Updated")].status}|{.status.conditions[?(@.type=="Updated")].message}' 2>/dev/null)
+IFS='|' read -r gen upd msg <<<"$st"
+if [ "${gen:-0}" -gt "$before" ]; then ok "you restored $C from a snapshot"
+else fail "no restore of $C since this chapter started (Snapshots > ⋮ > Restore)"; fi
+if [ "$upd" = "True" ] && [ -z "$msg" ]; then ok "$C has finished updating"
+else fail "$C is still updating (${msg:-wait}): give it a few minutes and check again"; fi
+
+v=$(dk $C -n vault get configmap gold -o jsonpath='{.data.bars}' 2>/dev/null)
+if [ "$v" = "24" ]; then ok "vault/gold is back"
+else fail "the ConfigMap gold in namespace vault is not there: did you take the snapshot before deleting it?"; fi
+finish

@@ -1,0 +1,38 @@
+#!/bin/bash
+# Chapter 4 solve: project team-web with quotas, namespace team-web-apps, Deployment busy, alice as member.
+set -euo pipefail
+. "$(dirname "$0")/../lib/rancher.sh"
+C=k3s-single
+CID=$(cluster_id $C)
+P=$(lk -n "$CID" get projects.management.cattle.io -o jsonpath='{range .items[?(@.spec.displayName=="team-web")]}{.metadata.name}{end}')
+if [ -z "$P" ]; then
+  P=$(_ssh "kubectl --kubeconfig ${LOCAL_KUBECONFIG} create -f - -o jsonpath='{.metadata.name}'" <<Y
+apiVersion: management.cattle.io/v3
+kind: Project
+metadata: {generateName: p-, namespace: $CID}
+spec:
+  clusterName: $CID
+  displayName: team-web
+  resourceQuota: {limit: {limitsCpu: "1000m", limitsMemory: "512Mi"}}
+  namespaceDefaultResourceQuota: {limit: {limitsCpu: "500m", limitsMemory: "256Mi"}}
+  containerDefaultResourceLimit: {limitsCpu: "100m", limitsMemory: "64Mi", requestsCpu: "50m", requestsMemory: "32Mi"}
+Y
+)
+  sleep 5
+fi
+dk $C get namespace team-web-apps >/dev/null 2>&1 || dk $C create namespace team-web-apps
+dk $C annotate --overwrite namespace team-web-apps "field.cattle.io/projectId=$CID:$P"
+sleep 10
+dk $C -n team-web-apps get deployment busy >/dev/null 2>&1 || dk $C -n team-web-apps create deployment busy --image=nginx:1.29-alpine --replicas=6
+U=$(lk get users.management.cattle.io -o jsonpath='{range .items[?(@.username=="alice")]}{.metadata.name}{end}')
+BNS=$(lk -n "$CID" get projects.management.cattle.io "$P" -o jsonpath='{.status.backingNamespace}' 2>/dev/null); BNS=${BNS:-$P}
+if ! lk get projectroletemplatebindings.management.cattle.io -A -o jsonpath="{range .items[?(@.userName==\"$U\")]}{.projectName}{\"|\"}{.roleTemplateName}{\" \"}{end}" | tr ' ' '\n' | grep -qx "$CID:$P|project-member"; then
+  _ssh "kubectl --kubeconfig ${LOCAL_KUBECONFIG} create -f -" <<Y
+apiVersion: management.cattle.io/v3
+kind: ProjectRoleTemplateBinding
+metadata: {generateName: prtb-, namespace: $BNS}
+projectName: $CID:$P
+roleTemplateName: project-member
+userName: $U
+Y
+fi

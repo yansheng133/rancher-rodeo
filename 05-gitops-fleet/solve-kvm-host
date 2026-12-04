@@ -1,0 +1,23 @@
+#!/bin/bash
+# Chapter 5 solve: GitRepo guestbook targeting stage=lab with drift correction.
+set -euo pipefail
+. "$(dirname "$0")/../lib/rancher.sh"
+_ssh "kubectl --kubeconfig ${LOCAL_KUBECONFIG} apply -f -" <<'Y'
+apiVersion: fleet.cattle.io/v1alpha1
+kind: GitRepo
+metadata: {name: guestbook, namespace: fleet-default}
+spec:
+  repo: https://github.com/rancher/fleet-examples
+  branch: master
+  paths: [simple]
+  targetNamespace: guestbook
+  correctDrift: {enabled: true}
+  targets:
+  - clusterSelector:
+      matchLabels: {stage: lab}
+Y
+for i in $(seq 1 30); do
+  [ "$(lk -n fleet-default get gitrepos.fleet.cattle.io guestbook -o jsonpath='{.status.display.readyBundleDeployments}')" = "2/2" ] && exit 0
+  sleep 10
+done
+echo "guestbook did not reach 2/2 in 5 minutes" >&2; exit 1

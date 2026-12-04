@@ -1,0 +1,16 @@
+#!/bin/bash
+# Chapter 4 setup: a local Rancher user "alice" to invite. No password is set:
+# she only needs to exist so the student can add her to a project.
+set -euo pipefail
+. "$(dirname "$0")/../lib/rancher.sh"
+if ! lk get users.management.cattle.io -o jsonpath='{range .items[*]}{.username}{"\n"}{end}' | grep -qx alice; then
+  _ssh "kubectl --kubeconfig ${LOCAL_KUBECONFIG} create -f -" <<'Y'
+apiVersion: management.cattle.io/v3
+kind: User
+metadata:
+  generateName: u-
+  labels: {rancher-rodeo: alice}
+username: alice
+displayName: Alice (web team)
+Y
+fi

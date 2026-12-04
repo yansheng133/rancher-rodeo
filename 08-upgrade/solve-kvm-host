@@ -1,0 +1,20 @@
+#!/bin/bash
+# Chapter 8 solve: upgrade rke2-single to Rancher's default RKE2 version (the newest it offers
+# by default), when that is newer than what runs now.
+set -euo pipefail
+. "$(dirname "$0")/../lib/rancher.sh"
+C=rke2-single
+cur=$(lk -n fleet-default get clusters.provisioning.cattle.io $C -o jsonpath='{.spec.kubernetesVersion}')
+def=v$(lk get settings.management.cattle.io rke2-default-version -o jsonpath='{.value}' | sed 's/^v//')
+if [ "$(printf '%s\n%s\n' "$cur" "$def" | sort -V | tail -1)" != "$def" ] || [ "$cur" = "$def" ]; then
+  echo "no newer default version than $cur (default $def)" >&2; exit 1
+fi
+lk -n fleet-default patch clusters.provisioning.cattle.io $C --type merge -p "{\"spec\":{\"kubernetesVersion\":\"$def\"}}"
+sleep 30
+for i in $(seq 1 60); do
+  have=$(dk $C get nodes -o jsonpath='{.items[0].status.nodeInfo.kubeletVersion}' 2>/dev/null || true)
+  s=$(lk -n fleet-default get clusters.provisioning.cattle.io $C -o jsonpath='{.status.conditions[?(@.type=="Updated")].status}|{.status.conditions[?(@.type=="Updated")].message}')
+  [ "$have" = "$def" ] && [ "$s" = "True|" ] && exit 0
+  sleep 15
+done
+echo "upgrade did not finish in 15 minutes" >&2; exit 1

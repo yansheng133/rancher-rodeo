@@ -1,0 +1,34 @@
+#!/bin/bash
+# Chapter 9 solve: install rancher-compliance on rke2-ha (newest chart for this Rancher release in
+# rancher-charts) and run one scan with the newest rke2-cis profile.
+set -euo pipefail
+. "$(dirname "$0")/../lib/rancher.sh"
+_ssh 'bash -s' <<'REMOTE'
+set -euo pipefail
+L=/etc/rancher/k3s/k3s.yaml
+KCF=$(mktemp); trap 'rm -f "$KCF"' EXIT
+kubectl --kubeconfig $L -n fleet-default get secret rke2-ha-kubeconfig -o jsonpath='{.data.value}' | base64 -d > "$KCF"
+if ! kubectl --kubeconfig "$KCF" get crd clusterscans.compliance.cattle.io >/dev/null 2>&1; then
+  command -v git >/dev/null || zypper -n -q in git-core
+  BR=$(kubectl --kubeconfig $L get clusterrepos.catalog.cattle.io rancher-charts -o jsonpath='{.spec.gitBranch}')
+  D=$(mktemp -d); git clone -q --depth 1 --filter=blob:none --sparse -b "$BR" https://git.rancher.io/charts "$D"
+  git -C "$D" sparse-checkout set charts/rancher-compliance charts/rancher-compliance-crd >/dev/null
+  V=$(ls "$D/charts/rancher-compliance" | sort -V | tail -1)
+  helm --kubeconfig "$KCF" upgrade --install rancher-compliance-crd "$D/charts/rancher-compliance-crd/$V" -n compliance-operator-system --create-namespace
+  helm --kubeconfig "$KCF" upgrade --install rancher-compliance "$D/charts/rancher-compliance/$V" -n compliance-operator-system --wait --timeout 5m
+  rm -rf "$D"
+fi
+PROF=$(kubectl --kubeconfig "$KCF" get clusterscanprofiles.compliance.cattle.io -o jsonpath='{range .items[*]}{.metadata.name}{"\n"}{end}' | grep '^rke2-cis-' | sort -V | tail -1)
+kubectl --kubeconfig "$KCF" apply -f - <<Y
+apiVersion: compliance.cattle.io/v1
+kind: ClusterScan
+metadata: {name: rodeo-scan}
+spec: {scanProfileName: $PROF}
+Y
+for i in $(seq 1 40); do
+  t=$(kubectl --kubeconfig "$KCF" get clusterscans.compliance.cattle.io rodeo-scan -o jsonpath='{.status.summary.total}')
+  [ -n "$t" ] && [ "$t" -gt 0 ] && exit 0
+  sleep 10
+done
+echo "scan did not finish" >&2; exit 1
+REMOTE

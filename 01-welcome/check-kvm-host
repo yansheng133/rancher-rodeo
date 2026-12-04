@@ -1,0 +1,14 @@
+#!/bin/bash
+# Chapter 1 check: rke2-single and rke2-ha carry the label stage=lab, k3s-single does not.
+set -uo pipefail
+. "$(dirname "$0")/../lib/rancher.sh"
+
+for c in rke2-single rke2-ha; do
+  v=$(lk -n fleet-default get clusters.provisioning.cattle.io "$c" -o jsonpath='{.metadata.labels.stage}' 2>/dev/null)
+  if [ "$v" = "lab" ]; then ok "$c has the label stage=lab"
+  else fail "$c does not have the label stage=lab yet (Cluster Management > $c > ⋮ > Edit Config > Labels & Annotations)"; fi
+done
+v=$(lk -n fleet-default get clusters.provisioning.cattle.io k3s-single -o jsonpath='{.metadata.labels.stage}' 2>/dev/null)
+if [ -z "$v" ]; then ok "k3s-single has no stage label"
+else fail "k3s-single should not have the stage label (found stage=$v): remove it so Chapter 5 picks only the RKE2 clusters"; fi
+finish

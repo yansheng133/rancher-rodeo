@@ -1,0 +1,9 @@
+#!/bin/bash
+# Chapter 2 solve: namespace rodeo, Deployment web (nginx), 3 replicas.
+set -euo pipefail
+. "$(dirname "$0")/../lib/rancher.sh"
+C=k3s-single
+dk $C get namespace rodeo >/dev/null 2>&1 || dk $C create namespace rodeo
+dk $C -n rodeo get deployment web >/dev/null 2>&1 || dk $C -n rodeo create deployment web --image=nginx:1.29-alpine --replicas=2
+dk $C -n rodeo scale deployment web --replicas=3
+dk $C -n rodeo rollout status deployment web --timeout=180s

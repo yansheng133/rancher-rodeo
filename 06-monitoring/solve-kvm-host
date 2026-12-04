@@ -1,0 +1,37 @@
+#!/bin/bash
+# Chapter 6 solve: install rancher-monitoring on rke2-ha (newest chart for this Rancher release in
+# rancher-charts, the same chart the Apps page offers) and add the RodeoAlwaysFiring rule.
+set -euo pipefail
+. "$(dirname "$0")/../lib/rancher.sh"
+_ssh 'bash -s' <<'REMOTE'
+set -euo pipefail
+L=/etc/rancher/k3s/k3s.yaml
+KCF=$(mktemp); trap 'rm -f "$KCF"' EXIT
+kubectl --kubeconfig $L -n fleet-default get secret rke2-ha-kubeconfig -o jsonpath='{.data.value}' | base64 -d > "$KCF"
+if ! kubectl --kubeconfig "$KCF" -n cattle-monitoring-system get statefulset prometheus-rancher-monitoring-prometheus >/dev/null 2>&1; then
+  command -v git >/dev/null || zypper -n -q in git-core
+  BR=$(kubectl --kubeconfig $L get clusterrepos.catalog.cattle.io rancher-charts -o jsonpath='{.spec.gitBranch}')
+  D=$(mktemp -d); git clone -q --depth 1 --filter=blob:none --sparse -b "$BR" https://git.rancher.io/charts "$D"
+  git -C "$D" sparse-checkout set charts/rancher-monitoring charts/rancher-monitoring-crd >/dev/null
+  V=$(ls "$D/charts/rancher-monitoring" | sort -V | tail -1)
+  CID=$(kubectl --kubeconfig $L -n fleet-default get clusters.provisioning.cattle.io rke2-ha -o jsonpath='{.status.clusterName}')
+  helm --kubeconfig "$KCF" upgrade --install rancher-monitoring-crd "$D/charts/rancher-monitoring-crd/$V" -n cattle-monitoring-system --create-namespace
+  helm --kubeconfig "$KCF" upgrade --install rancher-monitoring "$D/charts/rancher-monitoring/$V" -n cattle-monitoring-system \
+    --set global.cattle.clusterId="$CID" --set global.cattle.clusterName=rke2-ha \
+    --set rke2ControllerManager.enabled=true --set rke2Scheduler.enabled=true --set rke2Proxy.enabled=true --set rke2Etcd.enabled=true \
+    --wait --timeout 10m
+  rm -rf "$D"
+fi
+kubectl --kubeconfig "$KCF" apply -f - <<'Y'
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata: {name: rodeo-rules, namespace: cattle-monitoring-system}
+spec:
+  groups:
+  - name: rodeo
+    rules:
+    - alert: RodeoAlwaysFiring
+      expr: vector(1)
+      labels: {severity: warning}
+Y
+REMOTE

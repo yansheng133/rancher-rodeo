@@ -1,0 +1,33 @@
+#!/bin/bash
+# Chapter 4 check: project team-web on k3s-single with a CPU and memory quota,
+# namespace team-web-apps in it, Deployment busy held back by the quota,
+# alice bound to the project as project-member.
+set -uo pipefail
+. "$(dirname "$0")/../lib/rancher.sh"
+
+C=k3s-single
+CID=$(cluster_id $C)
+P=$(lk -n "$CID" get projects.management.cattle.io -o jsonpath='{range .items[?(@.spec.displayName=="team-web")]}{.metadata.name}{end}' 2>/dev/null)
+if [ -z "$P" ]; then fail "project team-web not found on $C (Cluster > Projects/Namespaces > Create Project)"; finish; fi
+ok "project team-web exists"
+q=$(lk -n "$CID" get projects.management.cattle.io "$P" -o jsonpath='{.spec.resourceQuota.limit.limitsCpu} {.spec.resourceQuota.limit.limitsMemory}')
+read -r qc qm <<<"$q"
+if [ -n "${qc:-}" ] && [ -n "${qm:-}" ]; then ok "team-web has a CPU limit quota ($qc) and a memory limit quota ($qm)"
+else fail "team-web needs both a CPU Limit and a Memory Limit quota (found: '${q}')"; fi
+
+pid=$(dk $C get namespace team-web-apps -o jsonpath='{.metadata.annotations.field\.cattle\.io/projectId}' 2>/dev/null)
+if [ "$pid" = "$CID:$P" ]; then ok "namespace team-web-apps belongs to team-web"
+elif [ -z "$pid" ]; then fail "namespace team-web-apps not found, or not in a project"
+else fail "namespace team-web-apps is in another project ($pid)"; fi
+
+d=$(dk $C -n team-web-apps get deployment busy -o jsonpath='{.spec.replicas} {.status.readyReplicas}' 2>/dev/null)
+read -r want ready <<<"$d"
+if [ -z "${want:-}" ]; then fail "Deployment busy not found in team-web-apps"
+elif [ "$want" -ge 6 ] && [ "${ready:-0}" -lt "$want" ]; then ok "busy wants $want Pods and the quota holds it at ${ready:-0}"
+else fail "busy should ask for 6 replicas and be held back by the quota (wants ${want}, ready ${ready:-0})"; fi
+
+U=$(lk get users.management.cattle.io -o jsonpath='{range .items[?(@.username=="alice")]}{.metadata.name}{end}')
+b=$(lk get projectroletemplatebindings.management.cattle.io -A -o jsonpath="{range .items[?(@.userName==\"$U\")]}{.projectName}{\"|\"}{.roleTemplateName}{\" \"}{end}" 2>/dev/null | tr ' ' '\n' | grep "^$CID:$P|" | cut -d'|' -f2 | tr '\n' ' ')
+case " $b " in *" project-member "*) ok "alice is a Member of team-web";;
+  *) fail "alice is not a Member of team-web yet (⋮ > Edit Config > Members > Add, role Member)";; esac
+finish
