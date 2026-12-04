@@ -2,14 +2,9 @@
 
 > **繁體中文版（zh-TW 分支）**
 >
-> 這個分支是本工作坊的台灣繁體中文版。八個章節（`NN-*/assignment.md`）的說明文字已翻成繁體中文，
-> 檔案結構與 `<span id="...">` 的 id 都和英文版（`main`）一致；`<span no>` 裡的內容、指令與程式碼區塊
-> 保持英文原樣。Rancher 介面本身是英文，所以文中以粗體標示的按鈕、選單與欄位名稱也保留英文，
-> 方便您對照畫面操作。設定 player 時，把 `--track-ref` 指向本分支的 commit 即可使用繁中版。
+> 這個分支是本工作坊的台灣繁體中文版。八個章節（`NN-*/assignment.md`）的說明文字已翻成繁體中文，檔案結構與 `<span id="...">` 的 id 都和英文版（`main`）一致；`<span no>` 裡的內容、指令與程式碼區塊保持英文原樣。Rancher 介面本身是英文，所以文中以粗體標示的按鈕、選單與欄位名稱也保留英文，方便您對照畫面操作。設定 player 時，把 `--track-ref` 指向本分支的 commit 即可使用繁中版。
 >
-> 這套教材沒有 Monitoring 章節：Rancher v2.15 的目錄（catalog）不再列出 Monitoring chart，
-> 而且這個設定檔的 RKE2 節點每台只有 2 vCPU、4 GiB 記憶體，Monitoring 加上其他章節的應用程式
-> 會把節點的記憶體吃光。
+> 這套教材沒有 Monitoring 章節：Rancher v2.15 的目錄（catalog）不再列出 Monitoring chart，而且這個設定檔的 RKE2 節點每台只有 2 vCPU、4 GiB 記憶體，Monitoring 加上其他章節的應用程式會把節點的記憶體吃光。
 >
 > 以下為英文原文說明。
 
