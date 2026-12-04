@@ -5,5 +5,7 @@ set -euo pipefail
 C=k3s-single
 dk $C get namespace rodeo >/dev/null 2>&1 || dk $C create namespace rodeo
 dk $C -n rodeo get deployment web >/dev/null 2>&1 || dk $C -n rodeo create deployment web --image=nginx:1.29-alpine --replicas=2
+img=$(dk $C -n rodeo get deployment web -o jsonpath='{.spec.template.spec.containers[0].image}')
+case "$img" in *nginx*) ;; *) dk $C -n rodeo set image deployment/web "*=nginx:1.29-alpine";; esac
 dk $C -n rodeo scale deployment web --replicas=3
 dk $C -n rodeo rollout status deployment web --timeout=180s

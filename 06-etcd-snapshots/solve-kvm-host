@@ -1,26 +1,33 @@
 #!/bin/bash
 # Chapter 6 solve: snapshot, delete vault, restore the snapshot, wait for the cluster.
+# Works from any point of the chapter: vault is put back first if the student already
+# deleted it (or restored a snapshot without it), so the snapshot taken here holds it.
 set -euo pipefail
 . "$(dirname "$0")/../lib/rancher.sh"
 C=rke2-single
 P=clusters.provisioning.cattle.io
+updated() { [ "$(lk -n fleet-default get $P $C -o jsonpath='{.status.conditions[?(@.type=="Updated")].status}|{.status.conditions[?(@.type=="Updated")].message}')" = "True|" ]; }
+snaps() { lk -n fleet-default get etcdsnapshots.rke.cattle.io -l rke.cattle.io/cluster-name=$C \
+            -o jsonpath='{range .items[*]}{.metadata.name}{" "}{.snapshotFile.status}{"\n"}{end}'; }
+for i in $(seq 1 40); do updated && break; sleep 15; done
+updated || { echo "$C is still updating after 10 minutes" >&2; exit 1; }
+dk $C get namespace vault >/dev/null 2>&1 || dk $C create namespace vault
+dk $C -n vault get configmap gold >/dev/null 2>&1 || dk $C -n vault create configmap gold --from-literal=bars=24
+before=$(snaps | awk '{print $1}')
 g=$(lk -n fleet-default get $P $C -o jsonpath='{.spec.rkeConfig.etcdSnapshotCreate.generation}'); g=${g:-0}
 lk -n fleet-default patch $P $C --type merge -p "{\"spec\":{\"rkeConfig\":{\"etcdSnapshotCreate\":{\"generation\":$((g+1))}}}}"
 SN=""
 for i in $(seq 1 30); do
-  SN=$(lk -n fleet-default get etcdsnapshots.rke.cattle.io -l rke.cattle.io/cluster-name=$C \
-       -o jsonpath='{range .items[*]}{.metadata.name}{" "}{.snapshotFile.status}{"\n"}{end}' \
-       | grep on-demand | grep ' successful$' | awk '{print $1}' | grep -v -x -F -f "$STATE_DIR/ch7-snaps-before" | head -1 || true)
+  SN=$(snaps | grep on-demand | grep ' successful$' | awk '{print $1}' | grep -v -x -F -f <(printf '%s\n' "$before") | head -1 || true)
   [ -n "$SN" ] && break; sleep 10
 done
 [ -n "$SN" ] || { echo "snapshot did not appear" >&2; exit 1; }
-dk $C delete namespace vault --wait=true
+dk $C delete namespace vault --ignore-not-found --wait=true
 r=$(lk -n fleet-default get $P $C -o jsonpath='{.spec.rkeConfig.etcdSnapshotRestore.generation}'); r=${r:-0}
 lk -n fleet-default patch $P $C --type merge -p "{\"spec\":{\"rkeConfig\":{\"etcdSnapshotRestore\":{\"name\":\"$SN\",\"generation\":$((r+1)),\"restoreRKEConfig\":\"none\"}}}}"
 sleep 60
 for i in $(seq 1 60); do
-  s=$(lk -n fleet-default get $P $C -o jsonpath='{.status.conditions[?(@.type=="Updated")].status}|{.status.conditions[?(@.type=="Updated")].message}')
-  if [ "$s" = "True|" ] && dk $C -n vault get configmap gold >/dev/null 2>&1; then exit 0; fi
+  if updated && dk $C -n vault get configmap gold >/dev/null 2>&1; then exit 0; fi
   sleep 15
 done
 echo "restore did not finish in 15 minutes" >&2; exit 1
