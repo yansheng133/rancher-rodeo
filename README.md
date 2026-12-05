@@ -34,7 +34,7 @@ player by pinning that branch's commit.
 
 ```bash
 rodeo up --profile rancher --target aws
-sudo rodeo player setup --profile rancher --track-repo <this repository> --track-ref <commit>
+sudo rodeo player setup --profile rancher --track-repo https://github.com/yansheng133/rancher-rodeo --track-ref <commit>
 sudo rodeo player link     # the student's lab link
 sudo rodeo player test     # solves every chapter in order: run it last
 ```
